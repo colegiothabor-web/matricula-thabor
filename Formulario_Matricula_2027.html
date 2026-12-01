@@ -143,13 +143,15 @@ FIELDS.find(f=>f[0]==='pag_opcao')[4]=PAG_LABELS;
  lab('emergencia_primeiro','Em caso de emergência, quem deverá ser avisado primeiro?');
  FIELDS.forEach(f=>{if(f[3]==='Informações gerais')f[3]='Informações gerais do estudante'});
  lab('sair_sozinho','O estudante está autorizado, após o término das aulas, a deixar a escola sozinho?');
- lab('retirada_autorizada','Se NÃO: além de alguém designado pela AMPARE, quem está autorizado a retirá-lo da escola?');
+ ins('retirada_autorizada',['retirada_ampare','Quem está autorizado a retirá-lo da escola?','check','Informações gerais do estudante',['Alguém designado pela AMPARE']],true);
+ ins('retirada_ampare',['retirada_outro','Outro:','text','Informações gerais do estudante']);
+ rm('retirada_autorizada');
 })();
 
 const form=document.getElementById('form');let current='';let sec,grid;const steps=[];
 for(const f of FIELDS){const [id,label,type,section,opts]=f;if(section!==current){current=section;sec=document.createElement('section');sec.className='form-step';sec.dataset.title=section;sec.innerHTML='<h2>'+section+'</h2><p class="step-help">Preencha os campos desta etapa para avançar no cadastro.</p>';grid=document.createElement('div');grid.className='grid';sec.appendChild(grid);form.appendChild(sec);steps.push(sec)}if(type==='docs'){const d=document.createElement('div');d.id='docsBox';d.style.gridColumn='1/-1';grid.appendChild(d);continue}if(type==='nota_ed'){const d=document.createElement('div');d.id=id;d.className='nota-ed';d.textContent='“'+label+'”';grid.appendChild(d);continue}if(type==='nota'){const d=document.createElement('div');d.className='info-box';d.id=id;d.textContent=label;grid.appendChild(d);continue}const wrap=document.createElement('label');wrap.textContent=label;if(type==='radio'||type==='radiov'||type==='check'){const box=document.createElement('div');box.className='choices'+(type==='radiov'?' vertical':'');for(const o of opts){const l=document.createElement('label');l.style.fontWeight='400';const i=document.createElement('input');i.type=type==='check'?'checkbox':'radio';i.name=id;i.value=o;l.append(i,document.createTextNode(' '+o));box.appendChild(l)}wrap.appendChild(box);if(type==='radiov')wrap.style.gridColumn='1/-1'}else if(type==='select'){const sel=document.createElement('select');sel.id=id;sel.name=id;const o0=document.createElement('option');o0.value='';o0.textContent='Selecione';sel.appendChild(o0);for(const o of opts){const op=document.createElement('option');op.value=o;op.textContent=o;sel.appendChild(op)}wrap.appendChild(sel)}else if(type==='calc'){const i=document.createElement('input');i.type='text';i.id=id;i.className='calc';i.readOnly=true;wrap.appendChild(i)}else{const i=document.createElement('input');i.type=type;i.id=id;i.name=id;wrap.appendChild(i)}grid.appendChild(wrap)}
 const stepList=document.getElementById('stepList');steps.forEach((step,i)=>{const item=document.createElement('div');item.className='step-dot';item.innerHTML='<span class="num">'+(i+1)+'</span><span>'+step.dataset.title+'</span>';stepList.appendChild(item)});let currentStep=0;
-function updateProgress(){const controls=[...form.querySelectorAll('input:not([type=hidden]):not([type=file]):not(.calc),select')].filter(e=>!e.closest('[hidden]')&&!/^(addr_mode_|data_doc$|data_lgpd$)|_rg_tipo$/.test(e.name));const groups=new Map();for(const el of controls){if(el.type==='radio'||el.type==='checkbox'){if(!groups.has(el.name))groups.set(el.name,[]);groups.get(el.name).push(el)}else groups.set(el.name,[el])}let completed=0,total=0;for(const els of groups.values()){total++;const first=els[0];if(first.type==='radio'){if(els.some(e=>e.checked))completed++}else if(first.type==='checkbox'){if(els.some(e=>e.checked))completed++}else if(first.value.trim())completed++}const pct=total?Math.round(completed/total*100):0;document.getElementById('progressPercent').textContent=pct+'%';document.getElementById('progressRing').style.setProperty('--progress',(pct*3.6)+'deg');document.querySelectorAll('.step-dot').forEach((dot,i)=>{dot.classList.toggle('done',i<currentStep);dot.classList.toggle('active',i===currentStep)});return pct}
+function updateProgress(){const controls=[...form.querySelectorAll('input:not([type=hidden]):not([type=file]):not(.calc),select')].filter(e=>!e.closest('[hidden]')&&!/^(addr_mode_|data_doc$|data_lgpd$|retirada_|cons_touched$|fin_touched$)|_rg_tipo$/.test(e.name));const groups=new Map();for(const el of controls){if(el.type==='radio'||el.type==='checkbox'){if(!groups.has(el.name))groups.set(el.name,[]);groups.get(el.name).push(el)}else groups.set(el.name,[el])}let completed=0,total=0;for(const els of groups.values()){total++;const first=els[0];if(first.type==='radio'){if(els.some(e=>e.checked))completed++}else if(first.type==='checkbox'){if(els.some(e=>e.checked))completed++}else if(first.value.trim())completed++}const pct=total?Math.round(completed/total*100):0;document.getElementById('progressPercent').textContent=pct+'%';document.getElementById('progressRing').style.setProperty('--progress',(pct*3.6)+'deg');document.querySelectorAll('.step-dot').forEach((dot,i)=>{dot.classList.toggle('done',i<currentStep);dot.classList.toggle('active',i===currentStep)});return pct}
 function showStep(index){currentStep=Math.max(0,Math.min(index,steps.length-1));steps.forEach((step,i)=>step.classList.toggle('active',i===currentStep));document.getElementById('stepCounter').textContent='Etapa '+(currentStep+1)+' de '+steps.length;document.getElementById('anterior').disabled=currentStep===0;const last=currentStep===steps.length-1;document.getElementById('proximo').style.display=last?'none':'inline-block';document.getElementById('gerar').style.display=last?'inline-block':'none';document.getElementById('completionNote').style.display=last?'block':'none';updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('anterior').onclick=()=>showStep(currentStep-1);document.getElementById('proximo').onclick=()=>showStep(currentStep+1);
 // Permite navegar diretamente pelas etapas usando a lista lateral.
@@ -190,7 +192,7 @@ async function buscarCep(key){
 }
 function setupAddressHelper(key,cfg){
  const section=getSectionByTitle(cfg.step);if(!section)return;const grid=section.querySelector('.grid');if(!grid)return;
- const helper=document.createElement('div');helper.className='address-helper';helper.innerHTML='<strong>Preenchimento de endereço</strong><div class="address-mode"><label><input type="radio" name="addr_mode_'+key+'" value="manual"> Preenchimento manual / endereço no exterior</label><label><input type="radio" name="addr_mode_'+key+'" value="br" checked> Endereço no Brasil — buscar pelo CEP</label></div>';
+ const helper=document.createElement('div');helper.className='address-helper';helper.innerHTML='<strong>Preenchimento de endereço</strong><div class="address-mode"><label><input type="radio" name="addr_mode_'+key+'" value="manual"> Endereço no exterior — Preenchimento manual</label><label><input type="radio" name="addr_mode_'+key+'" value="br" checked> Endereço no Brasil — buscar pelo CEP</label></div>';
  const cep=document.getElementById(cfg.cep);if(!cep)return;const label=cep.closest('label');grid.insertBefore(helper,label);const row=document.createElement('div');row.className='cep-row';cep.parentNode.insertBefore(row,cep);row.appendChild(cep);const btn=document.createElement('button');btn.type='button';btn.className='cep-btn';btn.textContent='Buscar CEP';btn.addEventListener('click',()=>buscarCep(key));row.appendChild(btn);
  const status=document.createElement('div');status.id='cep_status_'+key;status.className='cep-status';status.textContent='Se o endereço for no exterior, selecione preenchimento manual.';label.insertAdjacentElement('afterend',status);
  cep.addEventListener('blur',()=>{const mode=document.querySelector('input[name="addr_mode_'+key+'"]:checked')?.value;if(mode==='br'&&onlyDigits(cep.value).length===8)buscarCep(key)});
@@ -477,7 +479,7 @@ async function criarPdfBase(tipo,opt={}){
   fieldLine([{label:'Endereço',value:display('guarda_end')},{label:'Nº',value:display('guarda_num')},{label:'CEP',value:display('guarda_cep'),maxW:85}]);
   fieldLine([{label:'Bairro',value:display('guarda_bairro'),maxW:125},{label:'Cidade/Estado',value:display('guarda_cidade_estado'),maxW:145},{label:'País',value:display('guarda_pais'),maxW:85}]);
   }
-  checks('Tipo de guarda do estudante',[],get('tg_tipo'));
+  if(!get('guarda_na'))checks('Tipo de guarda do estudante',[],get('tg_tipo'));
   if(get('tg_tipo')==='Guarda unilateral'){const rg=get('tg_uni_resp');fieldLine([{label:'Responsável pela guarda unilateral',value:rg==='Outro'?(get('tg_uni_outro')||'Outro'):(rg||blank),maxW:300}])}
   if(get('tg_tipo')==='Guarda com terceiros')fieldLine([{label:'Responsável pela guarda (terceiros)',value:display('tg_terc_resp'),maxW:300}]);
   y-=4;
@@ -510,7 +512,8 @@ async function criarPdfBase(tipo,opt={}){
   fieldLine([{label:'Caso não se consiga contato imediato com os pais, entrar em contato com',value:display('emergencia_contato'),maxW:300}]);
   y-=2; section('INFORMAÇÕES GERAIS DO ESTUDANTE');
   checks('09. O estudante está autorizado, após o término das aulas, a deixar a escola sozinho?',['Sim','Não'],get('sair_sozinho'));
-  if(get('sair_sozinho')==='Não'||get('retirada_autorizada'))fieldLine([{label:'Além de alguém designado pela AMPARE, quem está autorizado a retirá-lo da escola',value:display('retirada_autorizada')}]);
+  checks('Quem está autorizado a retirá-lo da escola?',['Alguém designado pela AMPARE'],get('retirada_ampare')?'Alguém designado pela AMPARE':'');
+  fieldLine([{label:'Outro',value:display('retirada_outro')}]);
   paragraph('Obs.: os pais ou responsáveis devem informar à Secretaria do Colégio, pessoalmente ou por escrito, quando o estudante necessitar sair antes do término das aulas, bem como assinar o pedido de dispensa de aulas.',PG2_SZ,PG2_LEAD,PG2_AFTER);
   paragraph('Autorizo o estudante a participar de eventuais atividades de acompanhamento psicológico realizadas por profissionais contratados pelo Colégio.',PG2_SZ,PG2_LEAD,PG2_AFTER);
   paragraph('Em caso de emergência, autorizo a Instituição a tomar todas as medidas de urgência que se fizerem necessárias, de acordo com as informações contidas na ficha de saúde e em toda a documentação do estudante.',PG2_SZ,PG2_LEAD,PG2_AFTER);
@@ -944,7 +947,7 @@ window.addEventListener('load',()=>{try{const d=JSON.parse(localStorage.getItem(
 (function(){
  const sec=getSectionByTitle('Financeiro');if(!sec)return;
  const grid=sec.querySelector('.grid');
- const KEYS=['nome','prof','rg','cpf','cep','end','bairro','cidade_estado','pais'];   // campos copiados do pai/mãe
+ const KEYS=['nome','prof','rg_tipo','rg','cpf','cep','end','num','bairro','cidade_estado','pais'];   // campos copiados do pai/mãe
  const ALL=KEYS.concat(['estado_civil']);                                              // + estado civil (preenchido sempre à mão)
  const el=id=>document.getElementById(id);
  let syncing=false;                                                                    // true enquanto o sistema preenche (não conta como edição do usuário)
@@ -975,6 +978,7 @@ window.addEventListener('load',()=>{try{const d=JSON.parse(localStorage.getItem(
   const r=val('fin_resp');if(r!=='Pai'&&r!=='Mãe')return;
   const pre=r==='Pai'?'pai_':'mae_',t=touched();
   KEYS.forEach(k=>{if(t.has(k))return;const src=el(pre+k),dst=el('fin_'+k);if(src&&dst&&dst.value!==src.value)setFin('fin_'+k,src.value)});
+  if(!t.has('cep')){const ms=document.querySelector('input[name="addr_mode_'+pre.slice(0,-1)+'"]:checked'),md=document.querySelector('input[name="addr_mode_fin"][value="'+(ms?ms.value:'br')+'"]');if(md&&!md.checked){md.checked=true;md.dispatchEvent(new Event('change',{bubbles:true}))}}
  }
  function resetFin(){saveTouched(new Set());ALL.forEach(k=>setFin('fin_'+k,''))}
 
@@ -1071,7 +1075,7 @@ function aplicarPagamento(){
  const MAX_ARQ=5,MAX_PDF=4.5*1024*1024,MAX_IMG=4.5*1024*1024;
  window.DOCS_SEL={};
  const box=document.getElementById('docsBox');
- steps[docsIdx].querySelector('.step-help').textContent='Opcional, mas agiliza a análise: anexe cópias legíveis em PDF ou foto. Você pode anexar mais de um arquivo por item (ex.: frente e verso). Os arquivos são enviados à secretaria quando você gerar os PDFs, na última etapa.';
+ steps[docsIdx].querySelector('.step-help').textContent='Para agilizar a análise, anexe PDF ou foto legível dos documentos. Você pode anexar mais de um arquivo por item (ex.: frente e verso). Os arquivos são enviados à secretaria quando você gerar os PDFs, na última etapa.';
  async function comprimir(file){
   const bmp=await createImageBitmap(file),sc=Math.min(1,1800/Math.max(bmp.width,bmp.height));
   const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*sc));c.height=Math.max(1,Math.round(bmp.height*sc));
@@ -1262,7 +1266,7 @@ let CONVITE='';
   window.addEventListener('load',aplica);
  });
 
- // 3) responsável pela guarda: "Não se aplica" oculta os campos de dados (o tipo de guarda continua)
+ // 3) responsável pela guarda: "Não se aplica" oculta os campos de dados (o tipo de guarda também some)
  const gs=getSectionByTitle('Responsável pela guarda');
  if(gs){
   const hintOld=[...gs.querySelectorAll('p.step-help')].find(x=>/caso não seja o Pai/.test(x.textContent));
@@ -1273,19 +1277,17 @@ let CONVITE='';
    const on=!!(na&&na.checked);
    IDS.forEach(k=>{const e=el('guarda_'+k);if(e){const l=e.closest('label');if(l)l.hidden=on}});
    const h=gs.querySelector('.address-helper');if(h)h.hidden=on;
+   // tipo de guarda (e campos dependentes) também somem; ao marcar, a escolha anterior é limpa
+   gs.querySelectorAll('input[name="tg_tipo"]').forEach(x=>{const w=x.closest('.choices');const l=w&&w.parentElement;if(l)l.hidden=on;if(on&&x.checked)x.checked=false});
+   ['tg_uni_resp','tg_uni_outro','tg_terc_resp'].forEach(id=>{const e=el(id);if(e){const l=e.closest('label');if(l&&on)l.hidden=true;if(on)e.value=''}});
+   if(on)form.dispatchEvent(new Event('input',{bubbles:true}));
    const st=el('cep_status_guarda');if(st)st.hidden=on;
    updateProgress();
   };
   if(na){na.closest('label').style.gridColumn='1/-1';na.addEventListener('change',aplicaNA);window.addEventListener('load',aplicaNA);form.addEventListener('reset',()=>setTimeout(aplicaNA,0))}
  }
 
- // 4) saída sozinho: pergunta "quem retira" só aparece se a resposta for Não
- const rt=el('retirada_autorizada');
- if(rt){
-  const l=rt.closest('label'),aplicaRt=()=>{const nao=val('sair_sozinho')==='Não';l.hidden=!nao;updateProgress()};
-  form.addEventListener('input',e=>{if(e.target&&e.target.name==='sair_sozinho')aplicaRt()});
-  window.addEventListener('load',aplicaRt);form.addEventListener('reset',()=>setTimeout(aplicaRt,0));aplicaRt();
- }
+ // 4) saída sozinho: AMPARE (caixa) e "Outro:" ficam sempre visíveis (sem condicionar ao Não)
 
  // 5) "Com quem reside": letras menores
  const rs=document.querySelector('input[name="reside"]');
@@ -1300,7 +1302,7 @@ let CONVITE='';
  window.aplicarModoBolsa=function(){
   mod.value='Bolsista';
   const h=document.querySelector('header');
-  const sub=document.createElement('p');sub.style.cssText='font-weight:700;color:#7a1620';sub.textContent='Aluno bolsista — esta etapa gera a Ficha de Matrícula. Ao terminar, você segue para a Solicitação de Bolsa (pelo mesmo link). O contrato e o aditivo com o valor do desconto são emitidos pela secretaria depois da análise e do deferimento da bolsa.';h.appendChild(sub);
+  const sub=document.createElement('p');sub.style.cssText='font-weight:700;color:#7a1620';sub.textContent='Esta etapa gera a Ficha de Matrícula. Ao terminar, você segue para a Solicitação de Bolsa (pelo mesmo link). O contrato e o aditivo com o valor do desconto são emitidos pela secretaria depois da análise e do deferimento da bolsa.';h.appendChild(sub);
   const fs=getSectionByTitle('Financeiro');
   if(fs){
    const pg=fs.querySelector('input[name="pag_opcao"]');
@@ -1360,5 +1362,48 @@ window.proximoPassoBolsa=function(){
  box.append(t,d,a);
 };
 window.addEventListener('load',()=>setTimeout(()=>{try{if(MODO_BOLSA&&lerRegistro())proximoPassoBolsa()}catch(e){}},1500));
+
+
+// =====================================================================================
+//  Consentimento LGPD: traz os dados do responsável requerente (editáveis)
+// =====================================================================================
+(function(){
+ const sec=getSectionByTitle('Consentimento LGPD');if(!sec)return;
+ const el=id=>document.getElementById(id);
+ const K=['prof','rg_tipo','rg','cpf','nasc','email','tel','cep','end','num','bairro','cidade_estado','pais'];
+ const ALL=['nome'].concat(K,['mode']);
+ let syncing=false;
+ const hid=document.createElement('input');hid.type='hidden';hid.name=hid.id='cons_touched';sec.appendChild(hid);
+ const touched=()=>new Set((hid.value||'').split(',').filter(Boolean));
+ const save=s=>{hid.value=[...s].join(',');hid.dispatchEvent(new Event('input',{bubbles:true}))};
+ const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+ const put=(id,v)=>{const e=el(id);if(!e||e.value===(v||''))return;syncing=true;try{e.value=v||'';e.dispatchEvent(new Event('input',{bubbles:true}))}finally{syncing=false}};
+ const h=sec.querySelector('.step-help');
+ if(h)h.textContent='Os dados do responsável requerente são trazidos automaticamente das etapas anteriores e podem ser corrigidos aqui.';
+ function origem(){
+  const nome=norm(val('requerente'));if(!nome)return '';
+  const cand=[['pai','pai_nome'],['mae','mae_nome']];
+  if(!(el('guarda_na')&&el('guarda_na').checked))cand.push(['guarda','guarda_nome']);
+  const f=cand.find(([,n])=>norm(val(n))===nome);return f?f[0]:'';
+ }
+ function sync(){
+  const t=touched(),req=String(val('requerente')||'').trim();
+  if(!t.has('nome'))put('cons_nome',req);
+  const o=origem();if(!o)return;
+  K.forEach(k=>{if(t.has(k))return;const s=el(o+'_'+k);if(s)put('cons_'+k,s.value)});
+  if(!t.has('cep')&&!t.has('mode')){
+   const ms=document.querySelector('input[name="addr_mode_'+o+'"]:checked'),md=document.querySelector('input[name="addr_mode_cons"][value="'+(ms?ms.value:'br')+'"]');
+   if(md&&!md.checked){md.checked=true;md.dispatchEvent(new Event('change',{bubbles:true}))}
+  }
+ }
+ form.addEventListener('input',e=>{
+  const t=e.target;if(!t||syncing)return;
+  if(t.id&&t.id.startsWith('cons_')&&t.id!=='cons_touched'){const k=t.id.slice(5);if(ALL.includes(k)){const s=touched();if(!s.has(k)){s.add(k);save(s)}}}
+  if(t.name&&t.name.startsWith('addr_mode_cons')){const s=touched();if(!s.has('mode')){s.add('mode');save(s)}}
+  if(/^(pai_|mae_|guarda_|requerente$|addr_mode_)/.test(t.name||''))sync();
+ });
+ const _s=showStep;showStep=function(i){_s(i);if(steps[currentStep]&&steps[currentStep].dataset.title==='Consentimento LGPD')sync()};
+ window.addEventListener('load',()=>setTimeout(sync,300));
+})();
 </script>
 </body></html>

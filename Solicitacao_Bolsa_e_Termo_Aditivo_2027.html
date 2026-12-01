@@ -41,7 +41,6 @@ input.calc{background:#eef1f6;color:#3b475c;border-style:dashed;cursor:not-allow
 <body>
 <header><h1>Solicitação de Bolsa de Estudos e Termo Aditivo | 2027</h1></header>
 <main>
-<div class="notice"><strong>Escolha o tipo de bolsa na etapa 1.</strong> <em>Por necessidade:</em> informe o valor da parcela mensal que o responsável se compromete a pagar; o sistema calcula o desconto sobre a mensalidade integral, escreve os valores por extenso e gera a Solicitação de Bolsa de Estudos e o Termo Aditivo de desconto. <em>Funcionário:</em> gera o Termo Aditivo de bolsa integral. A data dos documentos é a do preenchimento, e os PDFs saem como texto corrido sobre o papel timbrado oficial.</div>
 <div class="wizard-shell">
 <aside class="wizard-sidebar"><div class="progress-ring" id="progressRing"><div class="progress-value"><span id="progressPercent">0%</span><small>concluído</small></div></div><div class="step-counter" id="stepCounter">Etapa 1</div><div class="step-list" id="stepList"></div></aside>
 <div class="wizard-content"><form id="form"></form><div class="wizard-actions"><button class="secondary" id="anterior" type="button">← Anterior</button><div class="spacer"></div><button id="proximo" type="button">Próximo →</button><button class="success" id="gerar" type="button" style="display:none">Gerar PDFs</button></div><div class="download-links" id="downloadLinks" hidden></div><div class="footer-actions"><button class="secondary" id="limpar" type="button">Limpar formulário</button><span id="status"></span></div><div class="completion-note" id="completionNote">Cadastro concluído. Revise os dados e gere os PDFs timbrados: Solicitação de Bolsa de Estudos e Termo Aditivo de desconto (bolsa por necessidade) ou Termo Aditivo de bolsa integral (funcionário).</div></div>
@@ -73,7 +72,8 @@ const FIELDS=[
  ["aluno_nome","Nome do estudante","text","Estudante e responsável"],
  ["turma","Série/Turma do estudante","select","Estudante e responsável",["1ª Série EM","2ª Série EM","3ª Série EM"]],
  ["resp_nome","Nome do responsável","text","Estudante e responsável"],
- ["resp_rg","RG/RNM","text","Estudante e responsável"],
+ ["resp_rg_tipo","Documento de identificação","select","Estudante e responsável",["RG","RNM","CIN","Documento estrangeiro"]],
+ ["resp_rg","Número do documento","text","Estudante e responsável"],
  ["resp_cpf","CPF","text","Estudante e responsável"],
  ["resp_email","E-mail","email","Estudante e responsável"],
  ["resp_tel","Telefone","tel","Estudante e responsável"],
@@ -101,7 +101,7 @@ const FIELDS=[
  ["ta_data","Data do termo aditivo (mesma data do preenchimento)","calc","Termo aditivo"]
 ];
 const HELP={
- 'Estudante e responsável':'Escolha o tipo de bolsa e informe os dados do estudante. Na bolsa por necessidade, informe também os dados do responsável que assina a solicitação.',
+ 'Estudante e responsável':'Confira os dados do estudante e do responsável que assina a solicitação. Se você preencheu a ficha de matrícula neste aparelho, os dados foram trazidos automaticamente e podem ser corrigidos.',
  'Núcleo familiar':'Liste as pessoas que compõem o núcleo familiar (até 8). Use “+ Adicionar familiar” para incluir mais linhas.',
  'Renda familiar':'Marque a faixa que corresponde à renda mensal somada de toda a família.',
  'Informações socioeconômicas':'Responda todas as perguntas.',
@@ -226,7 +226,7 @@ function aplicarTipo(){
  const f=tipoBolsa()==='funcionario',lab=id=>$(id).closest('label');
  const conf=document.querySelector('input[name="func_confirma"]'),confLab=conf.closest('.choices').parentElement;
  lab('func_cargo').hidden=!f;confLab.hidden=!f;$('func_aviso').hidden=!f;
- ['resp_nome','resp_rg','resp_cpf','resp_email','resp_tel'].forEach(id=>{lab(id).hidden=f});      // dados só da solicitação de bolsa
+ ['resp_nome','resp_rg_tipo','resp_rg','resp_cpf','resp_email','resp_tel'].forEach(id=>{lab(id).hidden=f});      // dados só da solicitação de bolsa
  ['ta_desc','ta_parcela','ta_parcela_ext'].forEach(id=>{lab(id).hidden=f});lab('ta_cargo').hidden=!f;
  let limpou=false;
  if(!f){if($('func_cargo').value){$('func_cargo').value='';limpou=true}if(conf.checked){conf.checked=false;limpou=true}}   // campo oculto não guarda valor antigo
@@ -502,7 +502,7 @@ async function criarPdf(tipo,opt={}){
     title('Solicitação de Bolsa de Estudos | '+ANO_LETIVO+'');
     fieldLine([{label:'Nome do Estudante',value:display('aluno_nome')},{label:'Turma',value:display('turma')}]);
     fieldLine([{label:'Nome do Responsável',value:display('resp_nome')}]);
-    fieldLine([{label:'RG/RNM',value:display('resp_rg')},{label:'CPF',value:display('resp_cpf')}]);
+    fieldLine([{label:(({'Documento estrangeiro':'Doc. Estrangeiro'})[val('resp_rg_tipo')]||val('resp_rg_tipo')||'RG/RNM'),value:display('resp_rg')},{label:'CPF',value:display('resp_cpf')}]);
     fieldLine([{label:'E-mail',value:display('resp_email')},{label:'Telefone',value:display('resp_tel')}]);
     y-=2; section('NÚCLEO FAMILIAR');
     const fam=[];for(let i=1;i<=8;i++){const r=FAMF.map(f=>String(val('nf'+i+'_'+f)||'').trim());if(r.some(Boolean))fam.push(r)}
@@ -624,7 +624,7 @@ async function gerarPdf(){
   docs=[['aditivo_func','Termo Aditivo Bolsa Funcionario'+sufixo+'.pdf','Termo Aditivo (bolsa integral – funcionário)']];
  }else{
   const V=valores();
-  faltam=[['nome do estudante','aluno_nome'],['série/turma','turma'],['nome do responsável','resp_nome'],['RG/RNM do responsável','resp_rg'],['CPF do responsável','resp_cpf']].filter(([,id])=>!v(id)).map(a=>a[0]);
+  faltam=[['nome do estudante','aluno_nome'],['série/turma','turma'],['nome do responsável','resp_nome'],['documento de identificação do responsável','resp_rg'],['CPF do responsável','resp_cpf']].filter(([,id])=>!v(id)).map(a=>a[0]);
   if(!V.ok)faltam.push('valor da parcela mensal (maior que zero e menor que R$ '+fmtCents(MENSALIDADE)+')');
   docs=[['bolsa','Solicitacao de Bolsa'+sufixo+'.pdf','Solicitação de Bolsa'],['aditivo','Termo Aditivo'+sufixo+'.pdf','Termo Aditivo']];
  }
@@ -742,5 +742,37 @@ window.addEventListener('load',()=>{
  if(p&&e){e.value=p.toUpperCase().replace(/[^A-Z0-9-]/g,'');e.dispatchEvent(new Event('input',{bubbles:true}))}
 });
 
+
+// ===== 2027: sem escolha do tipo de bolsa (sempre por necessidade) + dados trazidos da ficha de matrícula =====
+(function(){
+ const radios=[...document.querySelectorAll('input[name="tipo_bolsa"]')];
+ const fixa=()=>{if(radios[0]&&!radios.some(r=>r.checked)){radios[0].checked=true;radios[0].dispatchEvent(new Event('input',{bubbles:true}))}};
+ if(radios[0]){const w=radios[0].closest('.choices'),l=w&&w.parentElement;if(l)l.hidden=true}
+ window.addEventListener('load',()=>setTimeout(fixa,50));
+ form.addEventListener('reset',()=>setTimeout(()=>{fixa();if(radios[0]){const w=radios[0].closest('.choices'),l=w&&w.parentElement;if(l)l.hidden=true}},10));
+ fixa();
+ // CIN: o número do documento é o CPF
+ const t=$('resp_rg_tipo'),n=$('resp_rg'),c=$('resp_cpf');
+ const maskCpf=v=>{const d=String(v||'').replace(/\D/g,'').slice(0,11);return d.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1-$2')};
+ const aplica=()=>{if(t.value==='CIN'){n.placeholder='CPF (000.000.000-00)';const m=maskCpf(n.value);if(m!==n.value)n.value=m;if(c.value!==n.value){c.value=n.value;c.dispatchEvent(new Event('input',{bubbles:true}))}}else n.placeholder=''};
+ t.addEventListener('change',aplica);n.addEventListener('input',aplica);
+ // dados da ficha (mesmo navegador): estudante e responsável financeiro, editáveis
+ function trazer(){
+  let reg=null,mat=null;
+  try{reg=JSON.parse(localStorage.getItem('registro_matricula_2027')||'null');mat=JSON.parse(localStorage.getItem('matricula2027')||'null')}catch(e){}
+  if(!reg||!mat)return;
+  const pq=(new URLSearchParams(location.search).get('p')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
+  if(pq&&reg.protocolo&&reg.protocolo!==pq)return;                         // ficha de outra matrícula: não preenche
+  const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+  const g=k=>{const v=mat[k];return Array.isArray(v)?v[0]:(v==null?'':String(v))};
+  const pre=g('fin_resp')==='Pai'?'pai':g('fin_resp')==='Mãe'?'mae':(g('guarda_nome')&&norm(g('guarda_nome'))===norm(g('fin_nome'))?'guarda':'');
+  const map={matricula_protocolo:reg.protocolo||'',aluno_nome:g('aluno_nome'),turma:g('serie'),resp_nome:g('fin_nome'),resp_rg_tipo:g('fin_rg_tipo'),resp_rg:g('fin_rg'),resp_cpf:g('fin_cpf'),
+   resp_email:pre?g(pre+'_email'):'',resp_tel:pre?g(pre+'_tel'):''};
+  let mudou=false;
+  Object.entries(map).forEach(([id,v])=>{const e=$(id);if(!e||!v||e.value)return;e.value=v;mudou=true});
+  if(mudou){aplica();form.dispatchEvent(new Event('input',{bubbles:true}))}
+ }
+ window.addEventListener('load',()=>setTimeout(trazer,200));
+})();
 </script>
 </body></html>
