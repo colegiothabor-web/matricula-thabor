@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicitação de Bolsa e Termo Aditivo 2027</title>
+<meta name="description" content="Formulário de solicitação de bolsa de estudos e termo aditivo ao contrato - Colégio Thabor 2027.">
+<meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+:root{--azul:#0d2b5b;--azul2:#1d5da8;--verde:#16825d;--vermelho:#b7191f;--fundo:#f4f6fa;--cinza:#687386}
+*{box-sizing:border-box} body{margin:0;font:15px Arial,sans-serif;background:var(--fundo);color:#172033}
+header{background:white;border-bottom:4px solid var(--azul);padding:22px 5vw} h1{margin:0;color:var(--azul);font-size:27px} header p{margin:8px 0 0;color:#586274}
+main{max-width:1150px;margin:24px auto;padding:0 18px 60px} .notice{background:#eef5ff;border-left:5px solid var(--azul2);padding:12px 16px;margin-bottom:18px;border-radius:8px;color:#344054}
+.wizard-shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start} .wizard-sidebar{position:sticky;top:18px;background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 18px #1f315514}
+.progress-ring{--progress:0deg;width:145px;height:145px;border-radius:50%;margin:0 auto 18px;background:conic-gradient(var(--verde) var(--progress),#e7ebf1 0);display:grid;place-items:center;position:relative}
+.progress-ring:before{content:"";position:absolute;width:108px;height:108px;border-radius:50%;background:#fff} .progress-value{position:relative;text-align:center;color:var(--azul);font-weight:800;font-size:26px} .progress-value small{display:block;font-size:11px;color:#6b7482;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.step-counter{text-align:center;font-weight:700;color:#536078;margin-bottom:18px} .step-list{display:flex;flex-direction:column;gap:8px} .step-dot{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;color:#667085;font-size:12px} .step-dot .num{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#e7ebf1;font-weight:800;flex:0 0 25px} .step-dot.active{background:#eef5ff;color:var(--azul);font-weight:800} .step-dot.active .num{background:var(--azul);color:#fff} .step-dot.done .num{background:var(--verde);color:#fff}.step-dot{cursor:pointer;transition:.18s ease}.step-dot:hover{background:#f1f5fb;transform:translateX(2px)}.step-dot:focus{outline:3px solid rgba(29,93,168,.18);outline-offset:2px}
+.wizard-content{min-width:0} section.form-step{display:none;background:#fff;margin:0;border-radius:14px;padding:22px;box-shadow:0 4px 18px #1f315514;animation:fade .22s ease} section.form-step.active{display:block} section h2{margin:0 0 6px;color:var(--azul);font-size:21px} .step-help{margin:0 0 19px;color:#6b7482;font-size:13px} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+label{display:block;font-weight:700;font-size:13px} input[type=text],input[type=email],input[type=date]{width:100%;margin-top:6px;padding:11px 12px;border:2px solid #8e9bb0;border-radius:7px;background:#fff;color:#172033;font:14px Arial;min-height:42px;outline:none} input[type=text]:focus,input[type=email]:focus,input[type=date]:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(13,43,91,.12)} .choices{margin-top:7px;display:flex;flex-wrap:wrap;gap:10px;font-weight:400}
+.wizard-actions{margin-top:18px;background:#fff;padding:14px;border-radius:12px;box-shadow:0 4px 18px #17203318;display:flex;gap:10px;align-items:center} .wizard-actions .spacer{flex:1} button{border:0;border-radius:8px;padding:12px 20px;background:var(--azul);color:white;font-weight:700;cursor:pointer} button:hover{filter:brightness(1.05)} button.secondary{background:var(--cinza)} button.success{background:var(--verde)} button:disabled{opacity:.45;cursor:not-allowed}
+.address-helper{grid-column:1/-1;background:#f8fafc;border:1px solid #dbe3ef;border-radius:10px;padding:12px 14px;margin-bottom:2px}.address-helper strong{display:block;color:var(--azul);margin-bottom:7px}.address-mode{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:400}.address-mode label{font-weight:400}.cep-row{display:flex;gap:7px;align-items:end}.cep-row input{flex:1}.cep-btn{padding:10px 12px;min-height:42px;white-space:nowrap;background:var(--azul2)}.cep-status{grid-column:1/-1;font-size:12px;color:#536078;margin-top:-6px}.cep-status.ok{color:#14724f}.cep-status.err{color:#a3212a}.footer-actions{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap} #status{font-size:13px;color:#536078} .completion-note{margin-top:14px;padding:12px;border-radius:10px;background:#edf8f3;color:#165e47;font-size:13px;display:none} @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:850px){.wizard-shell{grid-template-columns:1fr}.wizard-sidebar{position:static}.step-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.progress-ring{width:120px;height:120px}.progress-ring:before{width:88px;height:88px}} @media(max-width:650px){h1{font-size:21px}.step-list{grid-template-columns:1fr}.wizard-actions{flex-wrap:wrap}.wizard-actions .spacer{display:none}.wizard-actions button{flex:1;min-width:120px}.footer-actions{flex-direction:column;align-items:stretch}}
+select{width:100%;margin-top:6px;padding:11px 12px;border:2px solid #8e9bb0;border-radius:7px;background:#fff;color:#172033;font:14px Arial;min-height:42px;outline:none}select:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(13,43,91,.12)}
+[hidden]{display:none!important}
+.download-links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.download-links .download-info{flex:1 0 100%;margin:0;font-size:13px;color:#536078}.download-links a{background:var(--verde);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px}.download-links a:hover{filter:brightness(1.05)}.download-links a:focus-visible{outline:3px solid #1d5da8;outline-offset:2px}
+input.calc{background:#eef1f6;color:#3b475c;border-style:dashed;cursor:not-allowed}
+.fin-aviso{grid-column:1/-1;background:#fff4e5;border-left:5px solid #b45309;color:#7a3a05;padding:10px 14px;border-radius:8px;font-size:13px;font-weight:700}
+
+.choices.vertical{flex-direction:column;gap:9px;margin-top:9px}
+.info-box{grid-column:1/-1;background:#eef5ff;border-left:5px solid var(--azul2);padding:11px 14px;border-radius:8px;color:#344054;font-size:13px}
+
+.choices.vertical{flex-direction:column;gap:9px;margin-top:9px}
+.info-box{grid-column:1/-1;background:#eef5ff;border-left:5px solid var(--azul2);padding:11px 14px;border-radius:8px;color:#344054;font-size:13px}
+.fam{grid-column:1/-1}.fam-head,.fam-row{display:grid;grid-template-columns:minmax(0,2.2fr) 74px minmax(0,1.2fr) minmax(0,1.4fr) 42px;gap:8px;align-items:center}
+.fam-head{font-weight:700;font-size:12px;color:#536078;margin-bottom:6px}.fam-row{margin-bottom:8px}.fam-row input{margin-top:0}
+.fam-row .rm{padding:0;min-height:42px;background:#fff;color:#b7191f;border:2px solid #d9a3a6;font-size:15px}
+.fam-add{margin-top:4px}
+@media(max-width:650px){.fam-head{display:none}.fam-row{grid-template-columns:1fr 1fr 42px}.fam-row input.nome,.fam-row input[name$=_nome]{grid-column:1/-1}.fam-row .rm{grid-column:3}}
+</style></head>
+<body>
+<header><h1>Solicitação de Bolsa de Estudos e Termo Aditivo | 2027</h1></header>
+<main>
+<div class="notice"><strong>Escolha o tipo de bolsa na etapa 1.</strong> <em>Por necessidade:</em> informe o valor da parcela mensal que o responsável se compromete a pagar; o sistema calcula o desconto sobre a mensalidade integral, escreve os valores por extenso e gera a Solicitação de Bolsa de Estudos e o Termo Aditivo de desconto. <em>Funcionário:</em> gera o Termo Aditivo de bolsa integral. A data dos documentos é a do preenchimento, e os PDFs saem como texto corrido sobre o papel timbrado oficial.</div>
+<div class="wizard-shell">
+<aside class="wizard-sidebar"><div class="progress-ring" id="progressRing"><div class="progress-value"><span id="progressPercent">0%</span><small>concluído</small></div></div><div class="step-counter" id="stepCounter">Etapa 1</div><div class="step-list" id="stepList"></div></aside>
+<div class="wizard-content"><form id="form"></form><div class="wizard-actions"><button class="secondary" id="anterior" type="button">← Anterior</button><div class="spacer"></div><button id="proximo" type="button">Próximo →</button><button class="success" id="gerar" type="button" style="display:none">Gerar PDFs</button></div><div class="download-links" id="downloadLinks" hidden></div><div class="footer-actions"><button class="secondary" id="limpar" type="button">Limpar formulário</button><span id="status"></span></div><div class="completion-note" id="completionNote">Cadastro concluído. Revise os dados e gere os PDFs timbrados: Solicitação de Bolsa de Estudos e Termo Aditivo de desconto (bolsa por necessidade) ou Termo Aditivo de bolsa integral (funcionário).</div></div>
+</div>
+</main>
+<script>
+const LETTERHEAD_PNG_BASE64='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AACIOAAAEQcAgIgDAEDEAQCIOAAARBwAACIOAEDEAQAg4gAAEHEAAIg4AAARBwCAiAMAQMQBAIg4AABEHAAAIg4AQMQBACDiAAAQcQAAIg4AABEHAICIAwBAxAEAiDgAAEQcAAAiDgBAxAEAIOIAABBxAAAiDgAAEQcAgIgDAEDEAQCIOAAARBwAACIOAEDEAQAg4gAAEHEAACIOAAARBwCAiAMAEHEAAIg4AABEHAAAIg4AQMQBACDiAAAQcQAAIg4AABEHAICIAwAQcQAAiDgAAEQcAICIAwBAxAEAIOIAABBxAAAiDgAAEQcAgIgDABBxAACIOAAARBwAgIgDAEDEAQAg4gAARBwAACIOAAARBwCAiAMAEHEAAIg4AABEHACAiAMAQMQBACDiAABEHAAAIg4AABEHAICIAwAQcQAAiDgAAEQcAICIAwBAxAEAIOIAAEQcAAAiDgAAEQcAIOIAABBxAACIOAAARBwAgIgDAEDEAQAg4gAARBwAACIOAAARBwAg4gAAEHEAAIg4AAARBwCAiAMAQMQBACDiAABEHAAAIg4AABEHACDiAAAQcQAAiDgAABEHAICIAwBAxAEAiDgAAEQcAAAiDgAAEQcAIOIAABBxAACIOAAAEQcAgIgDAEDEAQCIOAAARBwAACIOAAARBwAg4gAAEHEAAIg4AAARBwCAiAMAQMQBAIg4AABEHAAAIg4AQMQBACDiAAAQcQAAiDgAABEHAICIAwBAxAEAiDgAAEQcAAAiDgBAxAEAIOIAABBxAAAiDgAAEQcAgIgDAEDEAQCIOAAARBwAACIOAEDEAQAg4gAAEHEAACIOAAARBwCAiAMAEHEAAIg4AABEHAAAIg4AQMQBACDiAAAQcQAAIg4AABEHAICIAwAQcQAAiDgAAEQcAICIcwgAAEQcAAAiDgAAEQcAIOIAABBxAACIOAAAEQcAgIgDAEDEAQCIOAAARBwAACIOAAARBwAg4gAAEHEAAIg4AAARBwCAiAMAQMQBAIg4AABEHAAAIg4AQMQBACDiAAAQcQAAiDgAABEHAICIAwBAxAEAiDgAAEQcAAAiDgBAxAEAIOIAABBxAAAiDgAAEQcAgIgDAEDEAQCIOAAARBwAACIOAEDEAQAg4gAAEHEAACIOAAARBwCAiAMAEHEAAIg4AABEHAAAIg4AQMQBACDiAAAQcQAAIg4AABEHAICIAwAQcQAAiDgAAEQcAAAiDgBAxAEAIOIAABBxAAAiDgAAEQcAgIgDABBxAACIOAAARBwAgIgDAEDEAQAg4gAAEHEAACIOAAARBwCAiAMAEHEAAIg4AABEHACAiAMAQMQBACDiAABEHAAAIg4AABEHAICIAwAQcQAAiDgAAEQcAICIAwBAxAEAIOIAAEQcAAAiDgAAEQcAIOIAABBxAACIOAAARBwAgIgDAEDEAQAg4gAARBwAACIOAAARBwAg4gAAEHEAAIg4AABEHACAiAMAQMQBACDiAABEHAAAIg4AABEHACDiAAAQcQAAiDgAABEHAICIAwBAxAEAIOIAAEQcAAAiDgAAEQcAIOIAABBxAACIOAAAEQcAgIgDAEDEAQCIOAAARBwAACIOAAARBwAg4gAAEHEAAIg4AAARBwCAiAMAQMQBAIg4AABEHAAAIg4AQMQBACDiAAAQcQAAiDgAABEHAICIAwBAxAEAiDgAAEQcAAAiDgBAxAEAIOIAABBxAACIOAAAEQcAgIgDAEDEAQCIOAAARBwAACIOAEDEAQAg4gAAEHEAACIOAAARBwCAiAMAQMQBAIg4AABEHAAAIg4AQMQBACDiAAAQcQAAIg4AABEHAICIAwAQcQAAiDgAAEQcAAAiDgBAxAEAIOIAABBxAAAiDgAAEQcAgIgDABBxAACIOAAARBwAgIgDAEDEAQAg4gAAEHEAACIOAAARBwCAiAMAEHEAAIg4AABEHACAiAMAQMQBACDiAAAQcQAAIg4AABEHAICIAwAQcQAAiDgAAEQcAICIAwBAxAEAIOIAAEQcAAAiDgAAEQcAgIgDABBxAACIOAAARBwAgIgDAEDEAQAg4gAARBwAACIOAAARBwAg4gAAEHEAAIg4AABEHACAiAMAQMQBACDiAABEHAAAIg4AABEHACDiAAAQcQAAiDgAABEHAICIAwBAxAEAIOIAAEQcAAAiDgAAEQcAIOIAABBxAACIOAAAEQcAgIgDAEDEAQCIOIcAAEDEAQAg4gAAEHEAACIOAAARBwCAiAMAEHEAAIg4AABEHACAiAMAQMQBACDiAAAQcQAAIg4AABEHAICIAwAQcQAAiDgAAEQcAICIAwBAxAEAIOIAAEQcAAAiDgAAEQcAgIgDABBxAACIOAAARBwAgIgDAEDEAQAg4gAARBwAACIOAAARBwAg4gAAEHEAAIg4AABEHACAiAMAQMQBACDiAABEHAAAIg4AABEHACDiAAAQcQAAiDgAABEHAICIAwBAxAEAIOIAAEQcAAAiDgAAEQcAIOIAABBxAACIOAAAEQcAgIgDAEDEAQAg4gAARBwAACIOAAARBwAg4gAAEHEAAIg4AAARBwCAiAMAQMQBAIg4AABEHAAAIg4AABEHACDiAAAQcQAAiDgAABEHAICIAwBAxAEAiDgAAEQcAAAiDgBAxAEAIOIAABBxAACIOAAAEQcAgIgDAEDEAQCIOAAARBwAACIOAEDEAQAg4gAAEHEAACIOAAARBwCAiAMAQMQBAIg4AABEHAAAIg4AQMQBACDiAAAQcQAAIg4AABEHAICIAwBAxAEAiDgAAEQcAAAiDgBAxAEAIOIAABBxAAAiDgAAEQcAgIgDABBxAACIOAAARBwAACIOAEDEAQAg4gAAEHEAACIOAAARBwCAiAMAEHEAAIg4AABEHACAiAMAQMQBACDiAAAQcQAAIg4AABEHAICIAwAQcQAAiDgAAEQcAICIAwBAxAEAIOIAAEQcAAAiDgAAEQcAgIgDABBxAACIOAAARBwAgIgDAEDEAQAg4gAARBwAACIOAAARBwCAiAMAEHEAAIg4AABEHACAiAMAQMQBACDiAABEHAAAIg4AABEHACDiAAAQcQAAiDgAAEQcAICIAwBAxAEAIOIAAEQcAAAiDgAAEQcAIOIAABBxAACIOAAAEQcAgIgDAEDEAQAg4gAARBwAACIOAAARBwAg4gAAEHEAAIg4AAARBwCAiAMAQMQBAIg4AABEHAAAIg4AABEHACDiAAAQcQAAiDgAABEHAICIAwBAxAEAiDgAAEQcAAAiDgAAEQcAIOIAABBxAACIOAAAEQcAgIgDAEDEAQCIOAAARBwAACIOAEDEAQAg4gAAEHEAAIg4AAARBwCAiAMAQMQBAIg4AABEHAAAIg4AQMQBACDiAAAQcQAAIg4AABEHAICIAwBAxAEAiDgAAEQcAAAiDgBAxAEAIOIAABBxAAAiDgAAEQcAgIgDABBxAACIOAAARBwAACIOAEDEAQAg4gAAEHEAAP9KlX/dOzj8ub92FAEAfg2XXv2b323E/Us+IQAA+f2MxBl9AwCIa+IAABBxAAAiDgCA/GFeE2cCAwBAjMQBAJDf7kicmagAAPnYrSNX6HQ6HYcGAOAPy/8PrODvTR/xmaYAAAAASUVORK5CYII=';
+// =====================================================================================
+//  CONFIGURAÇÃO DO ANO LETIVO — para o próximo ano, altere somente este bloco
+// =====================================================================================
+const CONFIG={
+ ano:2027,             // ano letivo (títulos e textos dos documentos)
+ mensalidade:1870,     // mensalidade integral em R$ (base do cálculo do desconto)
+ salarioMinimo:1741,   // salário mínimo 2027 em R$ (PREVISÃO, ainda não aprovado: atualizar quando for oficial; faixas de renda familiar)
+ api:'https://script.google.com/macros/s/AKfycbxH_mwY-bE3eofMvA-SD5qjOLJTvAHgcc_kin6aj8J00GEHeuYTJ6jhi_7nhQuId6KT/exec'                // URL /exec do Google Apps Script (vazio = modo de teste, sem planilha)
+};
+const ANO_LETIVO=CONFIG.ano;
+const MENSALIDADE=Math.round(CONFIG.mensalidade*100);   // em centavos
+const SM=n=>'R$ '+fmtCents(n*Math.round(CONFIG.salarioMinimo*100));
+const RENDA_OPCOES=['Até 1 salário mínimo ('+SM(1)+')','Entre 1 e 2 salários mínimos ('+SM(1)+' - '+SM(2)+')','Entre 2 e 3 salários mínimos ('+SM(2)+' - '+SM(3)+')','Entre 3 e 5 salários mínimos ('+SM(3)+' - '+SM(5)+')','Entre 5 e 7 salários mínimos ('+SM(5)+' - '+SM(7)+')','Entre 7 e 9 salários mínimos ('+SM(7)+' - '+SM(9)+')','Acima de 9 salários mínimos ('+SM(9)+')'];
+const STORAGE_KEY='bolsa2027';
+const FAMF=['nome','idade','parent','prof'];
+const FIELDS=[
+ ["tipo_bolsa","Tipo de bolsa","radiov","Estudante e responsável",["Por necessidade (solicitação de bolsa de estudos e termo aditivo de desconto)","Funcionário (Professor ou Auxiliar de Administração Escolar)"]],
+ ["func_cargo","Cargo do(a) funcionário(a)","select","Estudante e responsável",["Professor","Auxiliar de Administração Escolar"]],
+ ["func_confirma","Confirmação obrigatória","check","Estudante e responsável",["Confirmo que o responsável financeiro do contrato é o(a) próprio(a) funcionário(a) da escola"]],
+ ["func_aviso","Lembrete: no ato da matrícula, apresente os documentos comprobatórios da condição de dependente econômico do(a) estudante e do vínculo empregatício do(a) funcionário(a) junto à unidade escolar (Termo Aditivo, Cláusula 3ª, §1º). O responsável financeiro deve ser, obrigatoriamente, o(a) próprio(a) funcionário(a).","nota","Estudante e responsável"],
+ ["matricula_protocolo","Protocolo da matrícula (número no rodapé da Ficha de Matrícula, ex.: MAT-2027-0001)","text","Estudante e responsável"],
+ ["aluno_nome","Nome do estudante","text","Estudante e responsável"],
+ ["turma","Série/Turma do estudante","select","Estudante e responsável",["1ª Série EM","2ª Série EM","3ª Série EM"]],
+ ["resp_nome","Nome do responsável","text","Estudante e responsável"],
+ ["resp_rg","RG/RNM","text","Estudante e responsável"],
+ ["resp_cpf","CPF","text","Estudante e responsável"],
+ ["resp_email","E-mail","email","Estudante e responsável"],
+ ["resp_tel","Telefone","tel","Estudante e responsável"],
+ ["nf","Núcleo familiar","familia","Núcleo familiar"],
+ ["renda","Faixa de renda mensal de toda a família","radiov","Renda familiar",RENDA_OPCOES],
+ ["sit_prof","Situação profissional do responsável pelo Grupo Familiar","radio","Informações socioeconômicas",["Empregado","Desempregado","Autônomo","Aposentado/Pensionista"]],
+ ["veiculo","O responsável pelo Grupo Familiar possui veículo particular?","radio","Informações socioeconômicas",["Sim","Não"]],
+ ["imovel","O Grupo Familiar do aluno candidato possui imóvel próprio?","radio","Informações socioeconômicas",["Sim","Não"]],
+ ["plano_saude","A família do aluno candidato tem despesas com plano de saúde?","radio","Informações socioeconômicas",["Sim","Não"]],
+ ["doenca","Algum membro do Grupo Familiar gera despesas com doença?","radio","Informações socioeconômicas",["Sim","Não"]],
+ ["escola_publica","O aluno candidato já estudou em escola pública?","radio","Informações socioeconômicas",["Sim","Não"]],
+ ["parcela","Valor da parcela mensal que o responsável se compromete a pagar (R$)","money","Pedido de desconto"],
+ ["mensalidade","Mensalidade integral (R$)","calc","Pedido de desconto"],
+ ["desc_valor","Valor do desconto mensal (R$)","calc","Pedido de desconto"],
+ ["desc_ext","Valor do desconto por extenso","calc","Pedido de desconto"],
+ ["parcela_ext","Valor da parcela por extenso","calc","Pedido de desconto"],
+ ["data_doc","Data do documento (data do preenchimento)","calc","Pedido de desconto"],
+ ["nota_ta","Estes dados foram reaproveitados da solicitação de bolsa: nada precisa ser digitado novamente nesta etapa. Confira e gere os PDFs.","nota","Termo aditivo"],
+ ["ta_aluno","Ref. ao contrato do(a) estudante","calc","Termo aditivo"],
+ ["ta_turma","Turma","calc","Termo aditivo"],
+ ["ta_cargo","Cargo do(a) funcionário(a)","calc","Termo aditivo"],
+ ["ta_desc","Desconto concedido sobre a mensalidade (R$)","calc","Termo aditivo"],
+ ["ta_parcela","Parcela mensal passa a ser de (R$)","calc","Termo aditivo"],
+ ["ta_parcela_ext","Parcela mensal por extenso","calc","Termo aditivo"],
+ ["ta_data","Data do termo aditivo (mesma data do preenchimento)","calc","Termo aditivo"]
+];
+const HELP={
+ 'Estudante e responsável':'Escolha o tipo de bolsa e informe os dados do estudante. Na bolsa por necessidade, informe também os dados do responsável que assina a solicitação.',
+ 'Núcleo familiar':'Liste as pessoas que compõem o núcleo familiar (até 8). Use “+ Adicionar familiar” para incluir mais linhas.',
+ 'Renda familiar':'Marque a faixa que corresponde à renda mensal somada de toda a família.',
+ 'Informações socioeconômicas':'Responda todas as perguntas.',
+ 'Pedido de desconto':'Informe o valor da parcela mensal que o responsável se compromete a pagar. O desconto é calculado sobre a mensalidade integral de R$ '+fmtCents(MENSALIDADE)+' e os valores por extenso são preenchidos automaticamente.',
+ 'Termo aditivo':'O Termo Aditivo ao Contrato usa os dados informados nas etapas anteriores.'
+};
+
+const $=id=>document.getElementById(id);
+const form=$('form');let current='';let sec,grid;const steps=[];
+
+// ---- núcleo familiar: até 8 linhas, com adicionar/remover ----
+function buildFamilia(g){
+ const box=document.createElement('div');box.className='fam';
+ box.innerHTML='<div class="fam-head" aria-hidden="true"><span>Nome</span><span>Idade</span><span>Parentesco</span><span>Profissão</span><span></span></div>';
+ const cols=[['nome','Nome'],['idade','Idade'],['parent','Parentesco'],['prof','Profissão']];
+ for(let i=1;i<=8;i++){
+  const row=document.createElement('div');row.className='fam-row';row.dataset.row=i;
+  for(const [k,ph] of cols){const inp=document.createElement('input');inp.type='text';inp.name='nf'+i+'_'+k;inp.id='nf'+i+'_'+k;inp.placeholder=ph;inp.setAttribute('aria-label',ph+' do familiar '+i);if(k==='idade'){inp.inputMode='numeric';inp.maxLength=3}if(i>1)inp.dataset.opt='1';row.appendChild(inp)}
+  const rm=document.createElement('button');rm.type='button';rm.className='rm';rm.textContent='✕';rm.title='Remover familiar '+i;rm.setAttribute('aria-label','Remover familiar '+i);rm.dataset.row=i;row.appendChild(rm);
+  box.appendChild(row);
+ }
+ const add=document.createElement('button');add.type='button';add.className='secondary fam-add';add.id='famAdd';add.textContent='+ Adicionar familiar';box.appendChild(add);
+ const q=document.createElement('input');q.type='hidden';q.name='nf_qtd';q.id='nf_qtd';q.setAttribute('value','2');q.value='2';box.appendChild(q);
+ g.appendChild(box);
+}
+for(const f of FIELDS){
+ const [id,label,type,section,opts]=f;
+ if(section!==current){current=section;sec=document.createElement('section');sec.className='form-step';sec.dataset.title=section;sec.innerHTML='<h2>'+section+'</h2><p class="step-help">'+(HELP[section]||'Preencha os campos desta etapa para avançar.')+'</p>';grid=document.createElement('div');grid.className='grid';sec.appendChild(grid);form.appendChild(sec);steps.push(sec)}
+ if(type==='familia'){buildFamilia(grid);continue}
+ if(type==='nota'){const d=document.createElement('div');d.className='info-box';d.id=id;d.textContent=label;grid.appendChild(d);continue}
+ const wrap=document.createElement('label');wrap.textContent=label;
+ if(type==='radio'||type==='radiov'||type==='check'){const box=document.createElement('div');box.className='choices'+(type==='radiov'?' vertical':'');for(const o of opts){const l=document.createElement('label');l.style.fontWeight='400';const i=document.createElement('input');i.type=type==='check'?'checkbox':'radio';i.name=id;i.value=o;l.append(i,document.createTextNode(' '+o));box.appendChild(l)}wrap.appendChild(box);if(type==='radiov')wrap.style.gridColumn='1/-1'}
+ else if(type==='select'){const sel=document.createElement('select');sel.id=id;sel.name=id;const o0=document.createElement('option');o0.value='';o0.textContent='Selecione';sel.appendChild(o0);for(const o of opts){const op=document.createElement('option');op.value=o;op.textContent=o;sel.appendChild(op)}wrap.appendChild(sel)}
+ else if(type==='calc'){const i=document.createElement('input');i.type='text';i.id=id;i.className='calc';i.readOnly=true;wrap.appendChild(i)}
+ else if(type==='money'){const i=document.createElement('input');i.type='text';i.id=id;i.name=id;i.inputMode='decimal';i.autocomplete='off';i.placeholder='Ex.: 650,00';wrap.appendChild(i)}
+ else{const i=document.createElement('input');i.type=type;i.id=id;i.name=id;wrap.appendChild(i)}
+ grid.appendChild(wrap);
+}
+const stepList=$('stepList');steps.forEach((step,i)=>{const item=document.createElement('div');item.className='step-dot';item.innerHTML='<span class="num">'+(i+1)+'</span><span>'+step.dataset.title+'</span>';stepList.appendChild(item)});let currentStep=0;
+
+// ---- leitura de valores ----
+function val(id){const els=document.querySelectorAll('[name="'+id+'"]');if(!els.length)return'';if(els[0].type==='radio')return [...els].find(e=>e.checked)?.value||'';if(els[0].type==='checkbox')return [...els].filter(e=>e.checked).map(e=>e.value);return els[0].value||''}
+function valueFor(id){let v=val(id);if(Array.isArray(v))return v.length?v.join(', '):'—';return v?v:'—'}
+function dataPorExtenso(d){d=d||new Date();const m=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];return d.getDate()+' de '+m[d.getMonth()]+' de '+d.getFullYear()}
+const tipoBolsa=()=>{const v=String(val('tipo_bolsa')||'');return v.startsWith('Funcionário')?'funcionario':v?'necessidade':''};
+function sufixoAluno(n){const l=String(n||'').replace(/[\\/:*?"<>|\u0000-\u001f]/g,' ').replace(/\s+/g,' ').trim().replace(/[. ]+$/,'').slice(0,80);return l?' '+l:''}
+
+// ---- dinheiro: leitura, formatação e valor por extenso ----
+function parseCents(str){
+ const s=String(str||'').trim().replace(/[^\d.,]/g,'');if(!s)return NaN;
+ let reais,cent='00';
+ if(s.includes(',')){const p=s.split(',');reais=p[0].replace(/\./g,'');cent=(p[1]||'').replace(/\./g,'').slice(0,2).padEnd(2,'0')}
+ else if(/^\d+\.\d{1,2}$/.test(s)){const p=s.split('.');reais=p[0];cent=p[1].padEnd(2,'0')}
+ else reais=s.replace(/\./g,'');
+ const n=parseInt(reais||'0',10)*100+parseInt(cent,10);return isFinite(n)?n:NaN;
+}
+function fmtCents(c){return String(Math.floor(c/100)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+String(c%100).padStart(2,'0')}
+function extensoInt(n){
+ const un=['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
+ const dz=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
+ const ce=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+ const ate999=x=>{if(x===100)return 'cem';const c=Math.floor(x/100),r=x%100,p=[];if(c)p.push(ce[c]);if(r){if(r<20)p.push(un[r]);else{const d=Math.floor(r/10),u=r%10;p.push(dz[d]+(u?' e '+un[u]:''))}}return p.join(' e ')};
+ if(n===0)return 'zero';
+ const g=[],mi=Math.floor(n/1e6),mil=Math.floor(n%1e6/1000),r=n%1000;
+ if(mi)g.push({v:mi,t:ate999(mi)+(mi===1?' milhão':' milhões')});
+ if(mil)g.push({v:mil,t:mil===1?'mil':ate999(mil)+' mil'});
+ if(r)g.push({v:r,t:ate999(r)});
+ let out=g[0].t;
+ for(let i=1;i<g.length;i++){const ultimo=i===g.length-1;out+=(ultimo&&(g[i].v<100||g[i].v%100===0)?' e ':', ')+g[i].t}
+ return out;
+}
+function extensoBRL(c){
+ const r=Math.floor(c/100),cc=c%100,p=[];
+ if(r>0)p.push(extensoInt(r)+(r===1?' real':' reais'));
+ if(cc>0)p.push(extensoInt(cc)+(cc===1?' centavo':' centavos'));
+ return p.length?p.join(' e '):'zero real';
+}
+// valores do pedido: parcela informada, desconto = mensalidade integral − parcela
+function valores(){
+ const raw=String(val('parcela')||'').trim(),c=parseCents(raw),ok=isFinite(c)&&c>0&&c<MENSALIDADE,d=ok?MENSALIDADE-c:NaN;
+ return {raw,ok,c,d,cTxt:ok?fmtCents(c):'',dTxt:ok?fmtCents(d):'',cExt:ok?extensoBRL(c):'',dExt:ok?extensoBRL(d):''};
+}
+function atualizarValores(){
+ const v=valores(),hoje=dataPorExtenso(),set=(id,t)=>{const e=$(id);if(e)e.value=t};
+ set('mensalidade',fmtCents(MENSALIDADE));set('desc_valor',v.dTxt);set('desc_ext',v.dExt);set('parcela_ext',v.cExt);set('data_doc',hoje);
+ set('ta_aluno',String(val('aluno_nome')||'').trim());set('ta_turma',val('turma'));set('ta_cargo',val('func_cargo'));set('ta_desc',v.dTxt);set('ta_parcela',v.cTxt);set('ta_parcela_ext',v.cExt);set('ta_data',hoje);
+ const av=$('parcelaAviso');
+ if(av){const msg=(!v.raw||v.ok)?'':'Informe um valor maior que zero e menor que a mensalidade integral (R$ '+fmtCents(MENSALIDADE)+').';av.textContent=msg;av.style.display=msg?'block':'none'}
+}
+
+// ---- progresso e navegação ----
+const stepsVisiveis=()=>steps.map((s,i)=>i).filter(i=>!steps[i].hidden);
+function updateProgress(){const controls=[...form.querySelectorAll('input:not([type=hidden]):not(.calc),select')].filter(e=>!e.closest('[hidden]')&&!e.dataset.opt);const groups=new Map();for(const el of controls){if(el.type==='radio'||el.type==='checkbox'){if(!groups.has(el.name))groups.set(el.name,[]);groups.get(el.name).push(el)}else groups.set(el.name,[el])}let completed=0,total=0;for(const els of groups.values()){total++;const first=els[0];if(first.type==='radio'||first.type==='checkbox'){if(els.some(e=>e.checked))completed++}else if(first.value.trim())completed++}const pct=total?Math.round(completed/total*100):0;$('progressPercent').textContent=pct+'%';$('progressRing').style.setProperty('--progress',(pct*3.6)+'deg');const vis=stepsVisiveis(),pos=vis.indexOf(currentStep);document.querySelectorAll('.step-dot').forEach((dot,i)=>{const p=vis.indexOf(i);dot.hidden=p<0;if(p>=0)dot.querySelector('.num').textContent=p+1;dot.classList.toggle('done',p>=0&&p<pos);dot.classList.toggle('active',i===currentStep)});atualizarContador();return pct}
+function atualizarContador(){const vis=stepsVisiveis(),pos=vis.indexOf(currentStep);$('stepCounter').textContent='Etapa '+(pos+1)+' de '+vis.length;$('anterior').disabled=pos===0;const last=pos===vis.length-1;$('proximo').style.display=last?'none':'inline-block';$('gerar').style.display=last?'inline-block':'none';$('completionNote').style.display=last?'block':'none'}
+function showStep(index){const vis=stepsVisiveis();if(!vis.includes(index))index=vis.find(i=>i>index)??vis[vis.length-1];currentStep=index;steps.forEach((step,i)=>step.classList.toggle('active',i===currentStep));atualizarValores();updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
+const irPara=d=>{const vis=stepsVisiveis(),k=vis.indexOf(currentStep);showStep(vis[Math.max(0,Math.min(vis.length-1,k+d))])};
+$('anterior').onclick=()=>irPara(-1);$('proximo').onclick=()=>irPara(1);
+// Permite navegar diretamente pelas etapas usando a lista lateral.
+document.querySelectorAll('.step-dot').forEach((dot,i)=>{dot.tabIndex=0;dot.setAttribute('role','button');dot.setAttribute('aria-label','Ir para '+dot.textContent.trim());dot.addEventListener('click',()=>showStep(i));dot.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showStep(i)}})});
+
+// ---- núcleo familiar: lógica das linhas ----
+const famQtd=()=>Math.min(8,Math.max(1,parseInt($('nf_qtd').value||'2',10)||2));
+function famRender(){const q=famQtd();document.querySelectorAll('.fam-row').forEach(r=>{const i=+r.dataset.row;r.hidden=i>q;r.querySelector('.rm').hidden=(q===1)});$('famAdd').disabled=q>=8;updateProgress()}
+function famSave(q){$('nf_qtd').value=q;$('nf_qtd').dispatchEvent(new Event('input',{bubbles:true}))}
+$('famAdd').onclick=()=>{const q=famQtd();if(q<8){famSave(q+1);famRender();$('nf'+(q+1)+'_nome').focus()}};
+document.querySelectorAll('.fam-row .rm').forEach(b=>b.onclick=()=>{
+ const k=+b.dataset.row,q=famQtd();
+ if(FAMF.some(f=>$('nf'+k+'_'+f).value.trim())&&!confirm('Remover este familiar da lista?'))return;
+ for(let i=k;i<q;i++)for(const f of FAMF)$('nf'+i+'_'+f).value=$('nf'+(i+1)+'_'+f).value;
+ for(const f of FAMF)$('nf'+q+'_'+f).value='';
+ famSave(q-1);famRender();
+});
+
+// ---- campo da parcela: aviso e formatação ao sair do campo ----
+{const lab=$('parcela').closest('label'),av=document.createElement('div');av.id='parcelaAviso';av.className='fin-aviso';av.setAttribute('role','status');av.setAttribute('aria-live','polite');av.style.display='none';lab.after(av);
+ $('parcela').addEventListener('blur',e=>{const c=parseCents(e.target.value);if(isFinite(c)&&c>0){e.target.value=fmtCents(c);e.target.dispatchEvent(new Event('input',{bubbles:true}))}})}
+
+// ---- tipo de bolsa: por necessidade (solicitação + aditivo de desconto) ou funcionário (aditivo de bolsa integral) ----
+steps.forEach(s=>{if(['Núcleo familiar','Renda familiar','Informações socioeconômicas','Pedido de desconto'].includes(s.dataset.title))s.dataset.only='necessidade'});
+const NOTA_TA={necessidade:$('nota_ta').textContent,funcionario:'O Termo Aditivo de bolsa integral para dependente de funcionário usa os dados informados na etapa 1. Confira e gere o PDF.'};
+function aplicarTipo(){
+ const f=tipoBolsa()==='funcionario',lab=id=>$(id).closest('label');
+ const conf=document.querySelector('input[name="func_confirma"]'),confLab=conf.closest('.choices').parentElement;
+ lab('func_cargo').hidden=!f;confLab.hidden=!f;$('func_aviso').hidden=!f;
+ ['resp_nome','resp_rg','resp_cpf','resp_email','resp_tel'].forEach(id=>{lab(id).hidden=f});      // dados só da solicitação de bolsa
+ ['ta_desc','ta_parcela','ta_parcela_ext'].forEach(id=>{lab(id).hidden=f});lab('ta_cargo').hidden=!f;
+ let limpou=false;
+ if(!f){if($('func_cargo').value){$('func_cargo').value='';limpou=true}if(conf.checked){conf.checked=false;limpou=true}}   // campo oculto não guarda valor antigo
+ steps.forEach(s=>{if(s.dataset.only==='necessidade')s.hidden=f});                                // etapas exclusivas da bolsa por necessidade
+ $('nota_ta').textContent=f?NOTA_TA.funcionario:NOTA_TA.necessidade;
+ atualizarValores();updateProgress();
+ if(limpou)form.dispatchEvent(new Event('input',{bubbles:true}));
+}
+form.addEventListener('input',e=>{if(e.target&&e.target.name==='tipo_bolsa')aplicarTipo()});
+form.addEventListener('reset',()=>setTimeout(aplicarTipo,0));
+aplicarTipo();
+
+document.title='Solicitação de Bolsa e Termo Aditivo '+ANO_LETIVO;{const h1=document.querySelector('header h1');if(h1)h1.textContent='Solicitação de Bolsa de Estudos e Termo Aditivo | '+ANO_LETIVO}
+
+async function criarPdf(tipo,opt={}){
+  const {PDFDocument,StandardFonts,rgb}=PDFLib;
+  const out=await PDFDocument.create();
+  const font=await out.embedFont(StandardFonts.TimesRoman);
+  const bold=await out.embedFont(StandardFonts.TimesRomanBold);
+  const italic=await out.embedFont(StandardFonts.TimesRomanItalic);
+  const tBold=await out.embedFont(StandardFonts.TimesRomanBold);
+  const tReg=await out.embedFont(StandardFonts.TimesRoman);
+  const bgBytes=Uint8Array.from(atob(LETTERHEAD_PNG_BASE64),c=>c.charCodeAt(0));
+  const bg=await out.embedPng(bgBytes);
+  const W=595.28,H=841.89;
+  const LEFT=42,RIGHT=42,TOP=738,BOTTOM=58,WIDTH=W-LEFT-RIGHT;
+  const black=rgb(0.06,0.06,0.07), gray=rgb(.28,.28,.31), navy=rgb(0.04,.14,.34);
+  let page,y,pageNo=0;
+  let LEAD=17.2,SECG=30;   // entrelinha dos campos e espaço após título de bloco (a página 1 usa valores compactos)
+  const red=rgb(192/255,0,0);   // #C00000
+  const blank='-';
+  const get=id=>{const v=valueFor(id);return v==='—'?'':v};
+  const display=id=>get(id)||blank;
+  function addPage(){
+    page=out.addPage([W,H]);pageNo++;
+    page.drawImage(bg,{x:0,y:0,width:W,height:H});
+    // rodapé desenhado em vetor (texto nítido, mesmo ampliado)
+    const f1='Rua Avaí, 430 – Blocos F e G – Parque Santa Inês – Caieiras/SP',f2a='secretaria.thabor@associacaoeuroamerica.org',f2b=' – Telefone e WhatsApp: +55 (11) 5239-7268';
+    const fs=8.6,fc=rgb(.2,.2,.24),w1=tReg.widthOfTextAtSize(f1,fs);
+    page.drawText(f1,{x:(W-w1)/2,y:35,size:fs,font:tReg,color:fc});
+    const wa=tReg.widthOfTextAtSize(f2a,fs),wb=tReg.widthOfTextAtSize(f2b,fs),x2=(W-wa-wb)/2;
+    page.drawText(f2a,{x:x2,y:25,size:fs,font:tReg,color:rgb(.1,.2,.7)});
+    page.drawLine({start:{x:x2,y:24},end:{x:x2+wa,y:24},thickness:.5,color:rgb(.1,.2,.7)});
+    page.drawText(f2b,{x:x2+wa,y:25,size:fs,font:tReg,color:fc});
+    y=TOP;
+  }
+  function ensure(h){if(y-h<BOTTOM){addPage();}}
+  function textWidth(t,f=font,s=12){let w=0;for(const ch of String(t))w+=f.widthOfTextAtSize(ch,s);return w}
+  function wrap(text,maxW,f=font,size=12){
+    const paras=String(text).split(/\n/), out=[];
+    for(const p of paras){
+      const words=p.trim().split(/\s+/).filter(Boolean);
+      if(!words.length){out.push('');continue}
+      let line='';
+      for(const w of words){
+        const test=line?line+' '+w:w;
+        if(textWidth(test,f,size)<=maxW||!line) line=test;
+        else {out.push(line);line=w}
+      }
+      if(line) out.push(line)
+    }
+    return out;
+  }
+  function drawJust(ln,x,yy,size,f,color,maxW){
+    const words=ln.split(' ');const sum=words.reduce((a,w)=>a+textWidth(w,f,size),0);const sp=textWidth(' ',f,size);
+    let gap=(maxW-sum)/(words.length-1);if(gap<sp*0.7||gap>sp*3.5)gap=sp;
+    let cx=x;words.forEach((w,j)=>{if(j)cx+=gap;page.drawText(w,{x:cx,y:yy,size,font:f,color});cx+=textWidth(w,f,f===undefined?size:size)});
+  }
+  function drawText(text,{x=LEFT,size=12,f=font,color=black,leading=LEAD,maxW=WIDTH,after=1.5,justify=true}={}){
+    const lines=wrap(text,maxW,f,size);
+    lines.forEach((ln,i)=>{
+      if(y-leading<BOTTOM) addPage();
+      if(justify&&i<lines.length-1&&ln.includes(' ')) drawJust(ln,x,y,size,f,color,maxW);
+      else page.drawText(ln,{x,y,size,font:f,color});
+      y-=leading;
+    });
+    y-=after;
+  }
+  function scWidth(t,size){let w=0;for(const ch of t){const lo=ch!==ch.toUpperCase();w+=tBold.widthOfTextAtSize(lo?ch.toUpperCase():ch,lo?size*0.8:size)}return w}
+  function scDraw(t,x,yy,size,color){for(const ch of t){const lo=ch!==ch.toUpperCase();const c=lo?ch.toUpperCase():ch,sz=lo?size*0.8:size;page.drawText(c,{x,y:yy,size:sz,font:tBold,color});x+=tBold.widthOfTextAtSize(c,sz)}}
+  function scWrap(t,size,maxW){const words=t.split(' '),out=[];let ln='';for(const w of words){const test=ln?ln+' '+w:w;if(scWidth(test,size)<=maxW||!ln)ln=test;else{out.push(ln);ln=w}}if(ln)out.push(ln);return out}
+  function title(text,sub=''){
+    const size=15,leading=19;
+    for(const t of [text,sub].filter(Boolean)){
+      for(const ln of scWrap(t,size,WIDTH)){
+        if(y-leading<BOTTOM) addPage();
+        scDraw(ln,(W-scWidth(ln,size))/2,y,size,red);
+        y-=leading;
+      }
+    }
+    y-=10;
+  }
+  function section(text,sub){
+    const size=13;
+    y-=8;
+    if(y-(sub?46:24)<BOTTOM) addPage();
+    page.drawText(text,{x:(W-textWidth(text,tBold,size))/2,y,size,font:tBold,color:black});
+    if(sub){
+      y-=17;
+      const total=sub.reduce((a,sg)=>a+textWidth(sg.t,tBold,size),0);let x=(W-total)/2;
+      for(const sg of sub){
+        page.drawText(sg.t,{x,y,size,font:tBold,color:black});
+        const w=textWidth(sg.t,tBold,size);
+        if(sg.u)page.drawLine({start:{x,y:y-1.8},end:{x:x+w,y:y-1.8},thickness:.9,color:black});
+        x+=w;
+      }
+    }
+    y-=SECG;
+  }
+  function line(parts,size=12,leading=LEAD){
+    let x=LEFT;
+    for(const p of parts){
+      const t=String(p.text??'');
+      const f=p.bold?bold:(p.italic?italic:font);
+      const c=p.color||black;
+      const words=t.split(/\s+/);
+      for(let i=0;i<words.length;i++){
+        const piece=(i? ' ':'')+words[i];
+        const w=textWidth(piece,f,size);
+        if(x+w>W-RIGHT){y-=leading;if(y-leading<BOTTOM)addPage();x=LEFT;}
+        page.drawText(piece,{x,y,size,font:f,color:c});
+        x+=w;
+      }
+    }
+    y-=leading;
+    if(y<BOTTOM) addPage();
+  }
+  function fieldLine(items,size=12){
+    let x=LEFT;
+    const leading=LEAD;
+    for(const it of items){
+      const label=it.label||'';
+      const value=(it.value===undefined||it.value===null||String(it.value).trim()==='')?blank:String(it.value);
+      const lt=label+(label?': ':'');
+      const parts=[{text:lt,f:bold},{text:value,f:font}];
+      for(const part of parts){
+        const words=String(part.text).split(/\s+/);
+        for(let i=0;i<words.length;i++){
+          const piece=(i?' ':'')+words[i];
+          const w=textWidth(piece,part.f,size);
+          if(x+w>W-RIGHT){y-=leading;if(y-leading<BOTTOM)addPage();x=LEFT;}
+          page.drawText(piece,{x,y,size,font:part.f,color:black});
+          x+=w;
+        }
+      }
+      x+=10;
+    }
+    y-=leading;
+    if(y<BOTTOM) addPage();
+  }
+  function checks(label,opts,selected,size=12){
+    const sel=(Array.isArray(selected)?selected:[selected]).filter(Boolean);
+    const answer=sel.length?sel.join(', '):blank;
+    drawText(label+': '+answer,{size,f:font,leading:LEAD,after:0});
+  }
+  function paragraph(text,size=12,leading=17.2,after=8){drawText(text,{size,leading,after});}
+  function bullet(text){drawText('• '+text,{size:12,leading:17.2,after:0});}
+  function sign(label,id,{gap=24}={}){
+    const typed=id?get(id):'';
+    if(y-(gap+34)<BOTTOM) addPage();
+    const lw=260,ly=y-gap;
+    if(typed)page.drawText(typed,{x:(W-textWidth(typed,tReg,12))/2,y:ly+4,size:12,font:tReg,color:black});
+    page.drawLine({start:{x:(W-lw)/2,y:ly},end:{x:(W+lw)/2,y:ly},thickness:.8,color:black});
+    page.drawText(label,{x:(W-textWidth(label,tBold,12))/2,y:ly-14,size:12,font:tBold,color:black});
+    y=ly-14-18;
+  }
+  function signPair(l1,l2,{gap=22,note='',id1=''}={}){
+    const colW=240,lw=225,cL=LEFT+colW/2,cR=W-RIGHT-colW/2;
+    const a1=wrap(l1,colW,tBold,12),a2=wrap(l2,colW,tBold,12),nl=Math.max(a1.length,a2.length);
+    if(y-(gap+14+nl*14+(note?16:0))<BOTTOM) addPage();
+    if(note){const nw=textWidth(note,bold,9.5);page.drawText(note,{x:cR-nw/2,y,size:9.5,font:bold,color:black});y-=16}
+    const ly=y-gap,typed=id1?get(id1):'';
+    if(typed)page.drawText(typed,{x:cL-textWidth(typed,tReg,12)/2,y:ly+4,size:12,font:tReg,color:black});
+    page.drawLine({start:{x:cL-lw/2,y:ly},end:{x:cL+lw/2,y:ly},thickness:.8,color:black});
+    page.drawLine({start:{x:cR-lw/2,y:ly},end:{x:cR+lw/2,y:ly},thickness:.8,color:black});
+    a1.forEach((ln,k)=>page.drawText(ln,{x:cL-textWidth(ln,tBold,12)/2,y:ly-14-k*14,size:12,font:tBold,color:black}));
+    a2.forEach((ln,k)=>page.drawText(ln,{x:cR-textWidth(ln,tBold,12)/2,y:ly-14-k*14,size:12,font:tBold,color:black}));
+    y=ly-14-nl*14-6;
+  }
+
+  // Parágrafo com trechos em negrito (**texto**) e itálico (^^texto^^), JUSTIFICADO (última linha à esquerda).
+  function rich(src,{size=12,leading=17.2,after=8,justify=true}={}){
+    const runs=[];let isB=false,isI=false,buf='';
+    const flush=()=>{if(buf){runs.push({t:buf,f:isB?bold:(isI?italic:font)});buf=''}};
+    for(let i=0;i<src.length;i++){
+      if(src.startsWith('**',i)){flush();isB=!isB;i++;continue}
+      if(src.startsWith('^^',i)){flush();isI=!isI;i++;continue}
+      buf+=src[i];
+    }
+    flush();
+    const tokens=[];let cur=[];
+    for(const r of runs){
+      let piece='';
+      for(const ch of r.t){
+        if(/\s/.test(ch)){if(piece){cur.push({text:piece,f:r.f});piece=''}if(cur.length){tokens.push(cur);cur=[]}}
+        else piece+=ch;
+      }
+      if(piece)cur.push({text:piece,f:r.f});
+    }
+    if(cur.length)tokens.push(cur);
+    const space=textWidth(' ',font,size);
+    const lines=[];let row=[],w=0;
+    for(const tk of tokens){
+      const tw=tk.reduce((a,pc)=>a+textWidth(pc.text,pc.f,size),0);
+      if(row.length&&w+space+tw>WIDTH){lines.push(row);row=[];w=0}
+      w+=(row.length?space:0)+tw;row.push({tk,tw});
+    }
+    if(row.length)lines.push(row);
+    lines.forEach((ln,i)=>{
+      if(y-leading<BOTTOM)addPage();
+      const sum=ln.reduce((a,t)=>a+t.tw,0),gaps=ln.length-1,last=i===lines.length-1;
+      let gap=space;
+      if(justify&&!last&&gaps>0){const g=(WIDTH-sum)/gaps;if(g>=space*0.7&&g<=space*3.5)gap=g}
+      let x=LEFT;
+      ln.forEach((t,j)=>{if(j)x+=gap;for(const pc of t.tk){page.drawText(pc.text,{x,y,size,font:pc.f,color:black});x+=textWidth(pc.text,pc.f,size)}});
+      y-=leading;
+    });
+    y-=after;
+  }
+  // Linha de data centralizada, como no modelo ("Caieiras, 5 de outubro de AAAA."); sem data = espaços em branco para preencher à mão
+  function dataLinha(ext){
+    if(y-17.2<BOTTOM)addPage();
+    const partes=ext?[['Caieiras, ',tReg],[ext,tBold],['.',tReg]]:[['Caieiras, ',tReg],['______',tReg],[' de ',tReg],['____________________',tReg],[' de 20',tReg],['_____',tReg],['.',tReg]];
+    const total=partes.reduce((a,[t,f])=>a+textWidth(t,f,12),0);let x=(W-total)/2;
+    for(const [t,f] of partes){page.drawText(t,{x,y,size:12,font:f,color:black});x+=textWidth(t,f,12)}
+    y-=17.2;
+  }
+  // duas assinaturas lado a lado (CONTRATANTE / CONTRATADA), a mesma distância da data usada no contrato
+  function assinDupla(){
+    y-=28;
+    const sw=225,sy=y,l1='CONTRATANTE (RESPONSÁVEL)',l2='CONTRATADA (MANTENEDORA)';
+    page.drawLine({start:{x:LEFT,y:sy},end:{x:LEFT+sw,y:sy},thickness:.8,color:black});
+    page.drawLine({start:{x:W-RIGHT-sw,y:sy},end:{x:W-RIGHT,y:sy},thickness:.8,color:black});
+    page.drawText(l1,{x:LEFT+(sw-textWidth(l1,tBold,12))/2,y:sy-14,size:12,font:tBold,color:black});
+    page.drawText(l2,{x:W-RIGHT-sw+(sw-textWidth(l2,tBold,12))/2,y:sy-14,size:12,font:tBold,color:black});
+    y=sy-30;
+  }
+  // ================= SOLICITAÇÃO DE BOLSA + TERMO ADITIVO =================
+  const V=valores(),hoje=new Date();
+  // tabela com borda (células de texto; matriz = linhas de texto já quebradas, string = quebra automática)
+  function tabela(cols,rows,{header=null,size=11}={}){
+    const tw=cols.reduce((a,c)=>a+c,0),x0=LEFT+(WIDTH-tw)/2,pad=4,lh=size+2.5;
+    const R=[];
+    if(header)R.push({cells:header,bold:true,center:true});
+    for(const r of rows)R.push({cells:r,bold:false,center:false});
+    for(const r of R){
+      const f=r.bold?bold:font;
+      r.lines=r.cells.map((c,ci)=>Array.isArray(c)?c:wrap(String(c),cols[ci]-pad*2,f,size));
+      r.h=Math.max(...r.lines.map(l=>l.length))*lh+7;
+    }
+    const H=R.reduce((a,r)=>a+r.h,0);
+    if(y-H<BOTTOM)addPage();
+    const top=y+size;
+    page.drawRectangle({x:x0,y:top-H,width:tw,height:H,borderColor:black,borderWidth:.8});
+    let ty=top;
+    R.forEach((r,ri)=>{
+      if(ri>0)page.drawLine({start:{x:x0,y:ty},end:{x:x0+tw,y:ty},thickness:.5,color:black});
+      const f=r.bold?bold:font;let cx=x0;
+      r.cells.forEach((c,ci)=>{
+        if(ci>0)page.drawLine({start:{x:cx,y:ty},end:{x:cx,y:ty-r.h},thickness:.5,color:black});
+        r.lines[ci].forEach((ln,k)=>{const lw=textWidth(ln,f,size);page.drawText(ln,{x:r.center?cx+(cols[ci]-lw)/2:cx+pad,y:ty-size-1.5-k*lh,size,font:f,color:black})});
+        cx+=cols[ci];
+      });
+      ty-=r.h;
+    });
+    y=top-H-16;
+  }
+  if(tipo==='bolsa'){
+    // ---------- página 1 (compacta, como no modelo) ----------
+    const cp=!!opt.compacto,TS=cp?10:11;   // modo compacto: usado automaticamente se o conteúdo não couber
+    LEAD=cp?15.2:17.2;SECG=cp?22:30;
+    addPage();
+    title('Solicitação de Bolsa de Estudos | '+ANO_LETIVO+'');
+    fieldLine([{label:'Nome do Estudante',value:display('aluno_nome')},{label:'Turma',value:display('turma')}]);
+    fieldLine([{label:'Nome do Responsável',value:display('resp_nome')}]);
+    fieldLine([{label:'RG/RNM',value:display('resp_rg')},{label:'CPF',value:display('resp_cpf')}]);
+    fieldLine([{label:'E-mail',value:display('resp_email')},{label:'Telefone',value:display('resp_tel')}]);
+    y-=2; section('NÚCLEO FAMILIAR');
+    const fam=[];for(let i=1;i<=8;i++){const r=FAMF.map(f=>String(val('nf'+i+'_'+f)||'').trim());if(r.some(Boolean))fam.push(r)}
+    if(!fam.length)fam.push(['','','','']);
+    tabela([250,50,100,111],fam,{header:['NOME','IDADE','PARENTESCO','PROFISSÃO'],size:TS});
+    ensure(200);
+    section('FAIXA DE RENDA MENSAL DE TODA A MINHA FAMÍLIA');
+    for(const o of FIELDS.find(f=>f[0]==='renda')[4]){rich(get('renda')===o?'**(X) '+o+'**':'( ) '+o,{after:0,justify:false,leading:LEAD})}
+    y-=8; ensure(225);
+    section('INFORMAÇÕES SOCIOECONÔMICAS');
+    const sp=get('sit_prof'),mk=o=>(sp===o?'(X) ':'( ) ')+o;
+    const yn=id=>{const v=get(id);return [(v==='Sim'?'(X) ':'( ) ')+'Sim        '+(v==='Não'?'(X) ':'( ) ')+'Não']};
+    tabela([300,211],[
+      ['Situação profissional do responsável pelo Grupo Familiar:',[mk('Empregado')+'      '+mk('Desempregado'),mk('Autônomo')+'      '+mk('Aposentado/Pensionista')]],
+      ['O responsável pelo Grupo Familiar possui veículo particular?',yn('veiculo')],
+      ['O Grupo Familiar do aluno candidato possui imóvel próprio?',yn('imovel')],
+      ['A família do aluno candidato tem despesas com plano de saúde?',yn('plano_saude')],
+      ['Algum membro do Grupo Familiar gera despesas com doença?',yn('doenca')],
+      ['O aluno candidato já estudou em escola pública?',yn('escola_publica')]
+    ],{size:TS});
+    // ---------- página 2 (se a página 1 transbordou e sobra espaço, continua nela) ----------
+    if(pageNo>1&&(y-BOTTOM)>=380){y-=10}else{addPage()}
+    LEAD=17.2;SECG=30;
+    section('PEDIDO DO DESCONTO/BOLSA');
+    rich('Solicito a Associação Instituto Cultural e Educacional Euro América, a concessão do desconto mensal de R$ **'+(V.dTxt||'__________')+'** (**'+(V.dExt||'______________________')+'**), comprometendo-me a pagar mensalmente o valor de R$ **'+(V.cTxt||'__________')+'** (**'+(V.cExt||'______________________')+'**).');
+    rich('Declaro que as informações por mim prestadas aqui são verdadeiras. Declaro ainda, estar ciente que a Comissão de Bolsas poderá exigir documentos comprobatórios e, conforme o caso, modificar o percentual de desconto.');
+    y-=6;
+    dataLinha(dataPorExtenso(hoje));
+    sign('Assinatura do responsável solicitante','',{gap:28});
+    y-=14;
+    section('PARECER FINAL DA COMISSÃO DE BOLSA');
+    const pr_=opt.parecer&&opt.parecer.resultado,mk_=x=>pr_===x?'(   X   )':'(        )';const op=mk_('Deferido')+' Deferido          '+mk_('Indeferido')+' Indeferido';
+    page.drawText(op,{x:(W-textWidth(op,tBold,13))/2,y,size:13,font:tBold,color:black});
+    y-=17.2+56;
+    dataLinha(opt.parecer?dataPorExtenso(hoje):'');
+    sign('Assinatura do responsável da Comissão de Bolsa','',{gap:28});
+  }else if(tipo==='aditivo'){
+    // ---------- Termo Aditivo — concessão de desconto (1 página) ----------
+    const cp=!!opt.compacto;LEAD=cp?15.2:16.4;SECG=28;
+    const R=x=>rich(x,{leading:LEAD,after:cp?5:7});
+    addPage();
+    title('Termo Aditivo ao Contrato de Prestação de Serviços Educacionais','Concessão de Desconto | '+ANO_LETIVO+'');
+    fieldLine([{label:'Ref. Ao contrato do(a) Estudante',value:display('aluno_nome')},{label:'Turma',value:display('turma')}]);
+    y-=8;
+    R('**Pelo presente Termo Aditivo**, as partes, de um lado, o **INSTITUTO EDUCACIONAL** (denominado CONTRATADA), e, de outro, o **CONTRATANTE**, qualificado no contrato principal, resolvem, de comum acordo, ajustar as condições de pagamento da anuidade para o ano de '+ANO_LETIVO+', nos termos a seguir:');
+    R('**CLÁUSULA 1ª** – Fica concedido ao(à) **CONTRATANTE** abaixo assinado, desconto de R$ **'+(V.dTxt||'__________')+'** sobre a mensalidade constante na cláusula 15ª do Contrato de Prestação de Serviços Educacionais, passando a parcela mensal a ser no valor de R$ **'+(V.cTxt||'__________')+'** (**'+(V.cExt||'______________________')+'**).');
+    R('**CLÁUSULA 2ª** – O desconto mencionado na Cláusula 1ª somente será aplicado se o pagamento das respectivas parcelas for efetuado até o **dia 7** de cada mês, conforme estabelecido na Cláusula 16ª, §1º, do Contrato de Prestação de Serviços Educacionais.');
+    R('**§ 1º.** Caso o pagamento não seja realizado até a referida data, mas seja efetuado dentro do mês de vencimento da parcela, o **CONTRATANTE** deverá pagar o valor da mensalidade com o acréscimo de multa de 2% (dois por cento) e juros de 1% (um por cento) ao mês, conforme disposto na Cláusula 17ª do contrato.');
+    R('**§ 2º.** O valor integral da mensalidade será exigido apenas se o pagamento não for efetuado dentro do mês de vencimento.');
+    R('**CLÁUSULA 3ª** – O desconto concedido será mantido enquanto o(a) aluno(a) seguir rigorosamente o **Regulamento Interno da Comissão de Bolsas, o Regimento Escolar e as Normas Disciplinares do Colégio**, além de manter **resultados positivos nas avaliações**, obtendo a média mínima estipulada no Regimento Escolar por disciplina.');
+    R('**§ 1º** Na hipótese de revogação da bolsa de estudos, o responsável financeiro assumirá integralmente o pagamento das mensalidades a partir do mês subsequente, conforme o valor estipulado no Contrato de Prestação de Serviços Educacionais, com a aplicação das penalidades previstas em caso de inadimplência, conforme Cap. XIX do Regimento Escolar.');
+    R('**CLÁUSULA 4ª** – Ficam mantidas todas as demais cláusulas e condições do contrato original, que não tenham sido expressamente modificadas por este termo aditivo.');
+    ensure(cp?122:132);
+    R('E, por estarem assim justas e acordadas, as partes assinam o presente Termo Aditivo em duas vias de igual teor e forma.');
+    y-=6;
+    dataLinha(dataPorExtenso(hoje));
+    y-=28;
+    const sw=225,sy=y,l1='CONTRATANTE (RESPONSÁVEL)',l2='CONTRATADA (MANTENEDORA)';
+    page.drawLine({start:{x:LEFT,y:sy},end:{x:LEFT+sw,y:sy},thickness:.8,color:black});
+    page.drawLine({start:{x:W-RIGHT-sw,y:sy},end:{x:W-RIGHT,y:sy},thickness:.8,color:black});
+    page.drawText(l1,{x:LEFT+(sw-textWidth(l1,tBold,12))/2,y:sy-14,size:12,font:tBold,color:black});
+    page.drawText(l2,{x:W-RIGHT-sw+(sw-textWidth(l2,tBold,12))/2,y:sy-14,size:12,font:tBold,color:black});
+    y=sy-30;
+  }
+  else if(tipo==='aditivo_func'){
+    // ===== TERMO ADITIVO — bolsa integral para dependente de funcionário (Professor ou Auxiliar de Administração Escolar) =====
+    const aux=val('func_cargo')==='Auxiliar de Administração Escolar';
+    const RO=aux?{pl:'auxiliares de administração escolar',sg:'auxiliar de administração escolar',vb:'atua',de:'do(a) auxiliar de administração escolar'}:{pl:'professores',sg:'professor',vb:'leciona',de:'do(a) professor(a)'};
+    const cp=!!opt.compacto;   // modo compacto (automático) quando o texto não cabe em 1 página
+    LEAD=cp?14.0:17.2;SECG=28;
+    const R=x=>rich(x,{size:cp?11.5:12,leading:LEAD,after:cp?3.5:8});
+    addPage();
+    title('Termo Aditivo ao Contrato de Prestação de Serviços Educacionais','Bolsa de Estudos para Dependentes de Funcionários | '+ANO_LETIVO);
+    fieldLine([{label:'Ref. Ao contrato do(a) Estudante',value:display('aluno_nome')},{label:'Turma',value:display('turma')}]);
+    y-=8;
+    R('**Pelo presente Termo Aditivo**, as partes, de um lado, o **INSTITUTO EDUCACIONAL** (denominado CONTRATADA), e, de outro, o **CONTRATANTE**, qualificado no contrato principal, resolvem ajustar o seguinte:');
+    R('**CLÁUSULA 1ª** – Fica concedido ao(à) **CONTRATANTE** abaixo assinado, a concessão de bolsa de estudo ao estudante mencionado acima, nos termos da convenção coletiva da categoria profissional que regulamenta os direitos dos '+RO.pl+', considerando que o referido estudante é filho ou dependente econômico de '+RO.sg+' que '+RO.vb+' na unidade escolar mantida pela **CONTRATADA.**');
+    R('**CLÁUSULA 2ª** – A bolsa de estudos concedida é integral e abrange:');
+    R('**Parágrafo 1º.** – A totalidade do valor das mensalidades escolares e da taxa de matrícula, conforme estabelecido na convenção coletiva da categoria profissional vigente.');
+    R('**Parágrafo 2º.** – A concessão da bolsa de estudos é válida exclusivamente para o período letivo de '+ANO_LETIVO+' e está condicionada à manutenção do vínculo empregatício '+RO.de+' responsável pelo benefício junto à unidade escolar mantida pela **CONTRATADA.**');
+    R('**Parágrafo 3º.** – Em caso de dispensa sem justa causa '+RO.de+', fica assegurada a manutenção da bolsa de estudos ao estudante beneficiado até o final do ano letivo de '+ANO_LETIVO+'.');
+    R('**CLÁUSULA 3ª** – O **CONTRATANTE**, para manutenção da bolsa de estudos integral concedida ao estudante, compromete-se a cumprir as seguintes obrigações:');
+    R('**Parágrafo 1º.** – Apresentar, no ato da matrícula os documentos comprobatórios da condição de dependente econômico do(a) estudante e do vínculo empregatício '+RO.de+' junto à unidade escolar.');
+    R('**Parágrafo 2º.** – Informar imediatamente à **CONTRATADA** qualquer alteração na condição de dependência econômica do(a) estudante ou no vínculo empregatício '+RO.de+'.');
+    R('**Parágrafo 3º.** – A omissão de informações ou a prestação de dados falsos por parte do **CONTRATANTE** implicará na revogação imediata da bolsa de estudos, sem prejuízo das demais disposições contratuais aplicáveis.');
+    R('**CLÁUSULA 4ª** – Na hipótese de revogação da bolsa de estudos, o responsável financeiro assumirá integralmente o pagamento das mensalidades a partir do mês subsequente, conforme o valor estipulado no Contrato de Prestação de Serviços Educacionais, com a aplicação das penalidades previstas em caso de inadimplência, conforme Cap. XIX do Regimento Escolar.');
+    R('**CLÁUSULA 5ª** – Ficam mantidas todas as demais cláusulas e condições do contrato original, que não tenham sido expressamente modificadas por este termo aditivo.');
+    ensure(cp?118:135);
+    R('E, por estarem assim justas e acordadas, as partes assinam o presente Termo Aditivo em duas vias de igual teor e forma.');
+    y-=6;
+    dataLinha(dataPorExtenso(hoje));
+    assinDupla();
+  }
+  const pages=out.getPages(); const total=pages.length; window._pdfPaginas=total; pages.forEach((pg,i)=>{const t=(i+1)+' de '+total; pg.drawText(t,{x:W-RIGHT-34,y:50,size:8.5,font,color:gray});if(window._protocolo)pg.drawText('Protocolo: '+window._protocolo+(window._protocoloMat?'  |  Matricula: '+window._protocoloMat:''),{x:LEFT,y:50,size:8.5,font,color:gray});});
+  return await out.save();
+}
+let _pdfUrls=[];
+function baixarPdf(url,nome){const a=document.createElement('a');a.href=url;a.download=nome;a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1500)}
+function mostrarLinksPdf(itens){
+ const box=$('downloadLinks');box.innerHTML='';
+ const info=document.createElement('p');info.className='download-info';info.textContent=itens.length>1?'Se o navegador não baixar todos os arquivos automaticamente, use os botões abaixo:':'Se o navegador não baixar o arquivo automaticamente, use o botão abaixo:';box.appendChild(info);
+ for(const it of itens){const l=document.createElement('a');l.href=it.url;l.download=it.nome;l.textContent='Baixar '+it.rotulo;box.appendChild(l)}
+ box.hidden=false;
+}
+const LEMBRETE_FUNC='Lembrete: no ato da matrícula, entregar os documentos comprobatórios da condição de dependente econômico do(a) estudante e do vínculo empregatício do(a) funcionário(a) junto à unidade escolar.';
+async function gerarPdf(){
+ const st=$('status'),btn=$('gerar');
+ const v=id=>{const x=valueFor(id);return x==='—'?'':x};
+ const modo=tipoBolsa();
+ if(!modo){alert('Escolha o tipo de bolsa na etapa 1 (por necessidade ou funcionário).');showStep(0);st.textContent='Escolha o tipo de bolsa na etapa 1.';return}
+ const sufixo=sufixoAluno(v('aluno_nome'));let faltam,docs;
+ if(modo==='funcionario'){
+  // o responsável financeiro deve ser, obrigatoriamente, o(a) funcionário(a)
+  const pend=[];
+  if(!v('func_cargo'))pend.push('o cargo do(a) funcionário(a) (Professor ou Auxiliar de Administração Escolar)');
+  if(!val('func_confirma').length)pend.push('a confirmação de que o responsável financeiro é o(a) próprio(a) funcionário(a)');
+  if(pend.length){alert('Para a bolsa de funcionário, informe '+pend.join(' e ')+'.\n\nO responsável financeiro deve ser, obrigatoriamente, o(a) funcionário(a).');showStep(0);st.textContent='Pendência na bolsa de funcionário: '+pend.join(' e ')+'.';return}
+  faltam=[['nome do estudante','aluno_nome'],['série/turma','turma']].filter(([,id])=>!v(id)).map(a=>a[0]);
+  docs=[['aditivo_func','Termo Aditivo Bolsa Funcionario'+sufixo+'.pdf','Termo Aditivo (bolsa integral – funcionário)']];
+ }else{
+  const V=valores();
+  faltam=[['nome do estudante','aluno_nome'],['série/turma','turma'],['nome do responsável','resp_nome'],['RG/RNM do responsável','resp_rg'],['CPF do responsável','resp_cpf']].filter(([,id])=>!v(id)).map(a=>a[0]);
+  if(!V.ok)faltam.push('valor da parcela mensal (maior que zero e menor que R$ '+fmtCents(MENSALIDADE)+')');
+  docs=[['bolsa','Solicitacao de Bolsa'+sufixo+'.pdf','Solicitação de Bolsa'],['aditivo','Termo Aditivo'+sufixo+'.pdf','Termo Aditivo']];
+ }
+ if(faltam.length&&!confirm('Faltam dados que entram nos documentos:\n\n• '+faltam.join('\n• ')+'\n\nDeseja gerar os PDFs mesmo assim?')){st.textContent='Geração cancelada. Complete os dados nas etapas anteriores.';return}
+ btn.disabled=true;st.textContent='Gerando os PDFs no modelo timbrado...';
+ try{
+  if(!window.PDFLib) throw new Error('Biblioteca PDF indisponível');
+  {const Vx=modo==='funcionario'?null:valores();if(!await etapaRegistro('bolsa',Vx?{parcela:Vx.cTxt,desconto:Vx.dTxt}:{},st))return;}
+  st.textContent='Gerando os PDFs no modelo timbrado...';
+  // gera todos os documentos ANTES de baixar qualquer um
+  const arquivos=[];
+  for(const [tipo,nome,rotulo] of docs){
+   try{const bytes0=await criarPdf(tipo);let bytes=bytes0;if(window._pdfPaginas>(tipo==='bolsa'?2:1))bytes=await criarPdf(tipo,{compacto:true});arquivos.push({nome,rotulo,bytes,url:URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))})}
+   catch(e){console.error(e);throw new Error(rotulo+': '+(e&&e.message?e.message:e))}
+  }
+  _pdfUrls.forEach(u=>URL.revokeObjectURL(u));_pdfUrls=arquivos.map(a=>a.url);
+  // botões de reserva (caso o navegador bloqueie algum download) + downloads em sequência
+  mostrarLinksPdf(arquivos);
+  arquivos.forEach((a,i)=>{if(i===0)baixarPdf(a.url,a.nome);else setTimeout(()=>baixarPdf(a.url,a.nome),i*450)});
+  const enviado=await enviarPdfs('bolsa',arquivos);
+  st.textContent=(arquivos.length>1?arquivos.length+' PDFs gerados: ':'PDF gerado: ')+arquivos.map(a=>a.rotulo).join(', ')+'.'+(arquivos.length>1?' Se o navegador pedir, permita o download de múltiplos arquivos.':'')+(modo==='funcionario'?' '+LEMBRETE_FUNC:'')+(enviado?'':AVISO_ENVIO);
+ }catch(e){console.error(e);st.textContent='Não foi possível gerar os PDFs ('+(e&&e.message?e.message:'erro')+'). Verifique sua conexão e tente novamente.'}
+ finally{btn.disabled=false}
+}
+$('gerar').onclick=gerarPdf;
+$('limpar').onclick=()=>{if(confirm('Deseja apagar todos os campos?')){form.reset();localStorage.removeItem(STORAGE_KEY);limparRegistro();$('nf_qtd').value='2';famRender();showStep(0);atualizarValores();updateProgress()}};
+form.addEventListener('input',()=>{updateProgress();atualizarValores();const data={};new FormData(form).forEach((v,k)=>{if(data[k])data[k]=[].concat(data[k],v);else data[k]=v});try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}catch(e){}});
+window.addEventListener('load',()=>{
+ try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');for(const[k,v]of Object.entries(d)){const els=document.querySelectorAll('[name="'+k+'"]');for(const e of els){if(e.type==='radio'||e.type==='checkbox')e.checked=[].concat(v).includes(e.value);else e.value=v}}}catch(e){console.warn('Não foi possível restaurar os dados salvos.',e)}
+ // garante que linhas do núcleo familiar que têm dados fiquem visíveis
+ let q=famQtd();for(let i=8;i>q;i--){if(FAMF.some(f=>$('nf'+i+'_'+f).value.trim())){q=i;break}}$('nf_qtd').value=q;
+ aplicarTipo();famRender();atualizarValores();updateProgress();
+});
+showStep(0);famRender();
+const TIPO_FORM='bolsa';
+const IDENT_MAT=c=>String(c.matricula_protocolo||'').toUpperCase().replace(/\s/g,'');
+const IDENT=c=>normNome(c.aluno_nome)+'|'+IDENT_MAT(c);
+const TEXTO_PROTOCOLO=p=>p?'Protocolo do pedido: '+p+'. Guarde este número: ele aparece no rodapé dos PDFs. A secretaria acompanhará o pedido por ele.':'';
+
+/* =====================================================================================
+   REGISTRO ONLINE (planilha Google) — protocolo, status e bloqueio de duplicidade
+   Só funciona quando CONFIG.api tem a URL /exec do Apps Script; vazio = modo de teste.
+   ===================================================================================== */
+const normNome=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w&&!['de','da','do','das','dos','e'].includes(w)).join(' ');
+function hashObj(o){const s=JSON.stringify(o);let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h)}
+function coletarCampos(){
+ const o={};
+ new FormData(form).forEach((v,k)=>{const el=form.querySelector('[name="'+k+'"]');if(el&&el.closest('[hidden]'))return;if(k in o)o[k]=[].concat(o[k],v);else o[k]=v});
+ for(const k in o)if(Array.isArray(o[k]))o[k]=o[k].join('; ');
+ return o;
+}
+const REG_KEY='registro_'+TIPO_FORM+'_'+CONFIG.ano;
+function lerRegistro(){try{return JSON.parse(localStorage.getItem(REG_KEY)||'null')}catch(e){return null}}
+function gravarRegistro(r){try{localStorage.setItem(REG_KEY,JSON.stringify(r))}catch(e){}}
+function limparRegistro(){try{localStorage.removeItem(REG_KEY)}catch(e){}}
+async function postarApi(obj){
+ const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
+ try{
+  const r=await fetch(CONFIG.api,{method:'POST',body:JSON.stringify(obj),signal:ctl.signal});
+  return await r.json();
+ }catch(e){return {ok:false,rede:true,mensagem:'Não foi possível conectar ao sistema da secretaria. Verifique sua internet.'}}
+ finally{clearTimeout(t)}
+}
+async function registrarOnline(tipo,extra){
+ extra=extra||{};
+ if(!CONFIG.api)return {ok:true,teste:true,protocolo:''};
+ const campos=coletarCampos(),ident=IDENT(campos),hash=hashObj([campos,extra]),reg=lerRegistro();
+ if(reg&&reg.ident===ident){
+  if(reg.hash===hash)return {ok:true,protocolo:reg.protocolo,reuso:true};
+  const a=await postarApi({acao:'atualizar',tipo,ano:CONFIG.ano,protocolo:reg.protocolo,campos,extra});
+  if(a.ok){gravarRegistro({protocolo:reg.protocolo,ident,hash});return {ok:true,protocolo:reg.protocolo,atualizado:true}}
+  if(a.erro!=='nao_encontrado')return a;
+ }
+ const r=await postarApi({acao:'registrar',tipo,ano:CONFIG.ano,campos,extra});
+ if(!r.ok)return r;
+ gravarRegistro({protocolo:r.protocolo,ident,hash});
+ return {ok:true,protocolo:r.protocolo};
+}
+function mostrarProtocolo(texto){
+ let b=document.getElementById('protoBox');
+ if(!b){b=document.createElement('div');b.id='protoBox';b.style.cssText='margin-top:14px;padding:12px 16px;border:2px solid #7a1620;border-radius:10px;background:#fff7f7;color:#4a0d13;font-size:15px;line-height:1.5';const ref=document.getElementById('downloadLinks');ref.parentNode.insertBefore(b,ref)}
+ b.textContent=texto;b.hidden=false;
+}
+
+const AVISO_ENVIO=' Atenção: não foi possível enviar uma cópia dos PDFs à secretaria. Entregue os arquivos a ela.';
+function bytesB64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
+/* envia à secretaria a cópia exata dos PDFs gerados (guardados no Drive); true = ok ou não aplicável */
+async function enviarPdfs(tipo,arquivos){
+ if(!CONFIG.api||!window._protocolo)return true;
+ const c=coletarCampos();
+ const r=await postarApi({acao:'anexar',tipo,ano:CONFIG.ano,protocolo:window._protocolo,nome:c.aluno_nome,arquivos:arquivos.map(a=>({nome:a.nome,b64:bytesB64(a.bytes)}))});
+ return !!r.ok;
+}
+/* devolve true se pode gerar os PDFs; false interrompe */
+async function etapaRegistro(tipo,extra,st){
+ if(!CONFIG.api)return true;
+ st.textContent='Registrando o envio na secretaria...';
+ const r=await registrarOnline(tipo,extra);
+ if(r.ok){window._protocolo=r.protocolo||'';window._protocoloMat=(IDENT_MAT?IDENT_MAT(coletarCampos()):'');mostrarProtocolo(TEXTO_PROTOCOLO(r.protocolo));return true}
+ if(r.rede){if(confirm(r.mensagem+'\n\nDeseja gerar os PDFs mesmo assim? Eles ficarão sem número de protocolo e não terão sido registrados na secretaria.')){window._protocolo='';return true}st.textContent='Geração cancelada.';return false}
+ alert(r.mensagem||'Não foi possível registrar.');st.textContent=r.mensagem||'Não foi possível registrar.';return false;
+}
+window.addEventListener('load',()=>{
+ if(CONFIG.api)return;
+ const w=document.querySelector('.wizard-content'),d=document.createElement('div');
+ d.id='avisoTeste';d.style.cssText='margin:0 0 14px;padding:8px 12px;border-radius:8px;background:#fff4d6;color:#6b4e00;font-size:13px';
+ d.textContent='Modo de teste: os dados ainda não estão sendo enviados à planilha (CONFIG.api vazio).';
+ w.insertBefore(d,w.firstChild);
+});
+
+/* link enviado pela secretaria: ...Solicitacao_Bolsa...html?p=MAT-2027-0001 preenche o protocolo da matrícula */
+window.addEventListener('load',()=>{
+ if(TIPO_FORM!=='bolsa')return;
+ const p=new URLSearchParams(location.search).get('p'),e=form.querySelector('[name="matricula_protocolo"]');
+ if(p&&e){e.value=p.toUpperCase().replace(/[^A-Z0-9-]/g,'');e.dispatchEvent(new Event('input',{bubbles:true}))}
+});
+
+</script>
+</body></html>
