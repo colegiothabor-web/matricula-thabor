@@ -859,7 +859,7 @@ async function criarPdfBase(tipo,opt={}){
     dataLinha(dataPorExtenso(hoje));
     assinDupla();
   }
-  const pages=out.getPages(); const total=pages.length; window._pdfPaginas=total; pages.forEach((pg,i)=>{const t=(i+1)+' de '+total; pg.drawText(t,{x:W-RIGHT-34,y:50,size:8.5,font,color:gray});if(window._protocolo)pg.drawText('Protocolo: '+window._protocolo,{x:LEFT,y:50,size:8.5,font,color:gray});});
+  const pages=out.getPages(); const total=pages.length; window._pdfPaginas=total; pages.forEach((pg,i)=>{const t=(i+1)+' de '+total; {const rt=(window._protocolo?'Protocolo: '+window._protocolo+'   |   ':'')+t;pg.drawText(rt,{x:W-RIGHT-font.widthOfTextAtSize(rt,8.5),y:50,size:8.5,font,color:gray});}});
   return await out.save();
 }
 let _pdfUrls=[];
