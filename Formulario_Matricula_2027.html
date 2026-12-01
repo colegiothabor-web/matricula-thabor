@@ -907,7 +907,8 @@ async function gerarPdf(){
   const enviado=await enviarPdfs('matricula',arquivos);
   const dr=await enviarDocumentos(st);
   if(dr.falhas)alert('Os PDFs foram gerados, mas '+dr.falhas+' documento(s) anexado(s) NÃO foram enviados à secretaria.\n\nMotivo: '+dr.erro+'\n\nClique em "Gerar" novamente para tentar reenviar.');
-  st.textContent=arquivos.length+(arquivos.length===1?' PDF gerado: ':' PDFs gerados: ')+arquivos.map(a=>a.rotulo).join(', ')+'. Se o navegador pedir, permita o download de múltiplos arquivos.'+(enviado?'':AVISO_ENVIO)+(MODO_BOLSA?' Próximo passo: aguarde a secretaria liberar a Solicitação de Bolsa.':'')+(dr.aviso||'')+(dr.total?(dr.falhas?' Atenção: '+dr.falhas+' documento(s) anexado(s) não foram enviados ('+dr.erro+'). Clique em "Gerar" novamente para tentar de novo.':' '+dr.ok+' documento(s) anexado(s) enviado(s) à secretaria.'):'');
+  st.textContent=arquivos.length+(arquivos.length===1?' PDF gerado: ':' PDFs gerados: ')+arquivos.map(a=>a.rotulo).join(', ')+'. Se o navegador pedir, permita o download de múltiplos arquivos.'+(enviado?'':AVISO_ENVIO)+(MODO_BOLSA?' Próximo passo: preencha a Solicitação de Bolsa (botão abaixo).':'')+(dr.aviso||'')+(dr.total?(dr.falhas?' Atenção: '+dr.falhas+' documento(s) anexado(s) não foram enviados ('+dr.erro+'). Clique em "Gerar" novamente para tentar de novo.':' '+dr.ok+' documento(s) anexado(s) enviado(s) à secretaria.'):'');
+ if(MODO_BOLSA&&typeof proximoPassoBolsa==='function')proximoPassoBolsa();
  }catch(e){console.error(e);st.textContent='Não foi possível gerar os PDFs ('+(e&&e.message?e.message:'erro')+'). Verifique sua conexão e tente novamente.'}
  finally{btn.disabled=false}
 }
@@ -1299,7 +1300,7 @@ let CONVITE='';
  window.aplicarModoBolsa=function(){
   mod.value='Bolsista';
   const h=document.querySelector('header');
-  const sub=document.createElement('p');sub.style.cssText='font-weight:700;color:#7a1620';sub.textContent='Aluno bolsista — nesta etapa será gerada apenas a Ficha de Matrícula. O contrato e o aditivo com o valor do desconto são emitidos depois da análise da solicitação de bolsa.';h.appendChild(sub);
+  const sub=document.createElement('p');sub.style.cssText='font-weight:700;color:#7a1620';sub.textContent='Aluno bolsista — esta etapa gera a Ficha de Matrícula. Ao terminar, você segue para a Solicitação de Bolsa (pelo mesmo link). O contrato e o aditivo com o valor do desconto são emitidos pela secretaria depois da análise e do deferimento da bolsa.';h.appendChild(sub);
   const fs=getSectionByTitle('Financeiro');
   if(fs){
    const pg=fs.querySelector('input[name="pag_opcao"]');
@@ -1341,5 +1342,23 @@ let CONVITE='';
   else bloquear('Link inválido','Confira se copiou o link completo ou peça um novo à secretaria do colégio.');
  });
 })();
+
+
+// ---- bolsista: depois da ficha, segue para a Solicitação de Bolsa (liberada automaticamente pelo servidor) ----
+window.proximoPassoBolsa=function(){
+ if(!MODO_BOLSA)return;
+ const reg=lerRegistro(),prot=window._protocolo||(reg&&reg.protocolo)||'';
+ if(!prot)return;
+ let box=document.getElementById('proxBolsa');
+ if(!box){box=document.createElement('div');box.id='proxBolsa';box.style.cssText='margin:16px 0;padding:16px;border:2px solid #7a1620;border-radius:12px;background:#fff7f0;text-align:center';
+  const st=document.getElementById('status');st.parentNode.insertBefore(box,st.nextSibling)}
+ box.textContent='';
+ const t=document.createElement('p');t.style.cssText='margin:0 0 10px;font-weight:700;color:#7a1620';t.textContent='Próximo passo: preencha a Solicitação de Bolsa';
+ const d=document.createElement('p');d.style.cssText='margin:0 0 12px';d.textContent='A ficha foi registrada com o protocolo '+prot+'. Para concluir o pedido, preencha também a solicitação de bolsa.';
+ const a=document.createElement('a');a.href='Solicitacao_Bolsa_e_Termo_Aditivo_2027.html?p='+encodeURIComponent(prot);a.textContent='Preencher a Solicitação de Bolsa';
+ a.style.cssText='display:inline-block;padding:12px 20px;background:#7a1620;color:#fff;border-radius:10px;font-weight:700;text-decoration:none';
+ box.append(t,d,a);
+};
+window.addEventListener('load',()=>setTimeout(()=>{try{if(MODO_BOLSA&&lerRegistro())proximoPassoBolsa()}catch(e){}},1500));
 </script>
 </body></html>
