@@ -1165,7 +1165,7 @@ function lerRegistro(){try{return JSON.parse(localStorage.getItem(REG_KEY)||'nul
 function gravarRegistro(r){try{localStorage.setItem(REG_KEY,JSON.stringify(r))}catch(e){}}
 function limparRegistro(){try{localStorage.removeItem(REG_KEY)}catch(e){}}
 async function postarApi(obj){
- const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);
+ const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),100000);
  try{
   const r=await fetch(CONFIG.api,{method:'POST',body:JSON.stringify(obj),signal:ctl.signal});
   return await r.json();
