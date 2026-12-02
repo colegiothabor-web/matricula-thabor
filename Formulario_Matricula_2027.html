@@ -1199,8 +1199,19 @@ function bytesB64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromC
 async function enviarPdfs(tipo,arquivos){
  if(!CONFIG.api||!window._protocolo)return true;
  const c=coletarCampos();
- const r=await postarApi({acao:'anexar',tipo,ano:CONFIG.ano,protocolo:window._protocolo,nome:c.aluno_nome,arquivos:arquivos.map(a=>({nome:a.nome,b64:bytesB64(a.bytes)}))});
- return !!r.ok;
+ /* um arquivo por pedido, com até 3 tentativas cada (o Google às vezes demora; pedidos menores passam melhor) */
+ let tudo=true;
+ for(const a of arquivos){
+  let ok=false;
+  for(let t=0;t<3&&!ok;t++){
+   const r=await postarApi({acao:'anexar',tipo,ano:CONFIG.ano,protocolo:window._protocolo,nome:c.aluno_nome,arquivos:[{nome:a.nome,b64:bytesB64(a.bytes)}]});
+   ok=!!r.ok;
+   if(!ok&&r.erro==='nao_encontrado')break;
+   if(!ok)await new Promise(z=>setTimeout(z,2500));
+  }
+  if(!ok)tudo=false;
+ }
+ return tudo;
 }
 /* devolve true se pode gerar os PDFs; false interrompe */
 async function etapaRegistro(tipo,extra,st){
