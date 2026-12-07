@@ -241,14 +241,15 @@ aplicarTipo();
 
 document.title='Solicitação de Bolsa e Termo Aditivo '+ANO_LETIVO;{const h1=document.querySelector('header h1');if(h1)h1.textContent='Solicitação de Bolsa de Estudos e Termo Aditivo | '+ANO_LETIVO}
 
+function safeFont(f){const set=new Set(f.getCharacterSet());const M={'\u2212':'-','\u2010':'-','\u2011':'-','\u2012':'\u2013','\u00a0':' ','\u2007':' ','\u202f':' ','\u2009':' '};const fix=t=>Array.from(String(t)).map(c=>{const cp=c.codePointAt(0);if(set.has(cp))return c;if(M[c]!==undefined)return M[c];const b=c.normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(b!==c&&set.has(b.codePointAt(0)))return b;if(/\s/.test(c))return ' ';return ''}).join('');const e=f.encodeText.bind(f),w=f.widthOfTextAtSize.bind(f);f.encodeText=t=>e(fix(t));f.widthOfTextAtSize=(t,z)=>w(fix(t),z);return f}
 async function criarPdf(tipo,opt={}){
   const {PDFDocument,StandardFonts,rgb}=PDFLib;
   const out=await PDFDocument.create();
-  const font=await out.embedFont(StandardFonts.TimesRoman);
-  const bold=await out.embedFont(StandardFonts.TimesRomanBold);
-  const italic=await out.embedFont(StandardFonts.TimesRomanItalic);
-  const tBold=await out.embedFont(StandardFonts.TimesRomanBold);
-  const tReg=await out.embedFont(StandardFonts.TimesRoman);
+  const font=safeFont(await out.embedFont(StandardFonts.TimesRoman));
+  const bold=safeFont(await out.embedFont(StandardFonts.TimesRomanBold));
+  const italic=safeFont(await out.embedFont(StandardFonts.TimesRomanItalic));
+  const tBold=safeFont(await out.embedFont(StandardFonts.TimesRomanBold));
+  const tReg=safeFont(await out.embedFont(StandardFonts.TimesRoman));
   const bgBytes=Uint8Array.from(atob(LETTERHEAD_PNG_BASE64),c=>c.charCodeAt(0));
   const bg=await out.embedPng(bgBytes);
   const W=595.28,H=841.89;
